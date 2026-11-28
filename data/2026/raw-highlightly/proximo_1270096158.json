@@ -12,7 +12,7 @@
   },
   "forecast": {
    "status": "cloudy",
-   "temperature": "22.34°C"
+   "temperature": "22.12°C"
   },
   "events": [],
   "predictions": {
@@ -83,6 +83,17 @@
       "draw": "22.93%",
       "home": "22.34%"
      }
+    },
+    {
+     "type": "prematch",
+     "modelType": "three-way",
+     "description": "Flamengo is most likely to win the game against Coritiba.",
+     "generatedAt": "2026-11-28T11:01:45.895Z",
+     "probabilities": {
+      "away": "54.70%",
+      "draw": "22.99%",
+      "home": "22.31%"
+     }
     }
    ]
   },
@@ -142,5 +153,5 @@
   },
   "news": []
  },
- "_coletado_em": "2026-11-28T01:15:31.911708+00:00"
+ "_coletado_em": "2026-11-28T19:01:06.654455+00:00"
 }

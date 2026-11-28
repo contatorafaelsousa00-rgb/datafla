@@ -72,11 +72,11 @@
      },
      {
       "away": {
-       "wins": 9,
+       "wins": 10,
        "draws": 2,
-       "games": 18,
+       "games": 19,
        "loses": 7,
-       "scoredGoals": 27,
+       "scoredGoals": 28,
        "receivedGoals": 31
       },
       "home": {
@@ -93,14 +93,14 @@
        "name": "Cruzeiro"
       },
       "total": {
-       "wins": 20,
+       "wins": 21,
        "draws": 6,
-       "games": 36,
+       "games": 37,
        "loses": 10,
-       "scoredGoals": 59,
+       "scoredGoals": 60,
        "receivedGoals": 50
       },
-      "points": 66,
+      "points": 69,
       "position": 3
      },
      {
@@ -115,10 +115,10 @@
       "home": {
        "wins": 13,
        "draws": 3,
-       "games": 18,
-       "loses": 2,
+       "games": 19,
+       "loses": 3,
        "scoredGoals": 32,
-       "receivedGoals": 17
+       "receivedGoals": 18
       },
       "team": {
        "id": 106308,
@@ -128,10 +128,10 @@
       "total": {
        "wins": 18,
        "draws": 9,
-       "games": 36,
-       "loses": 9,
+       "games": 37,
+       "loses": 10,
        "scoredGoals": 57,
-       "receivedGoals": 42
+       "receivedGoals": 43
       },
       "points": 63,
       "position": 4
@@ -311,12 +311,12 @@
        "receivedGoals": 27
       },
       "home": {
-       "wins": 10,
+       "wins": 11,
        "draws": 4,
-       "games": 18,
+       "games": 19,
        "loses": 4,
-       "scoredGoals": 25,
-       "receivedGoals": 14
+       "scoredGoals": 28,
+       "receivedGoals": 15
       },
       "team": {
        "id": 108010,
@@ -602,10 +602,10 @@
       "away": {
        "wins": 2,
        "draws": 4,
-       "games": 18,
-       "loses": 12,
-       "scoredGoals": 17,
-       "receivedGoals": 39
+       "games": 19,
+       "loses": 13,
+       "scoredGoals": 18,
+       "receivedGoals": 42
       },
       "home": {
        "wins": 5,
@@ -674,5 +674,5 @@
    "season": 2026
   }
  },
- "_coletado_em": "2026-11-27T01:15:39.429399+00:00"
+ "_coletado_em": "2026-11-28T19:01:11.865376+00:00"
 }
