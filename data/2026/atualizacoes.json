@@ -1511,5 +1511,17 @@
   "requisicoes": 3,
   "cota_restante": 48,
   "erro": null
+ },
+ {
+  "quando": "2026-11-29T18:45:40+00:00",
+  "origem": "disparo externo / manual",
+  "motivo": "saiu a escalação do jogo contra Coritiba",
+  "novos": [],
+  "recoletados": [],
+  "encerrados": 66,
+  "pendentes": 0,
+  "requisicoes": 2,
+  "cota_restante": 43,
+  "erro": null
  }
 ]

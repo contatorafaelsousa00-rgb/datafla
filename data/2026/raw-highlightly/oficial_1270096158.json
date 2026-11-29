@@ -1,0 +1,317 @@
+{
+ "data": {
+  "homeTeam": {
+   "formation": "4-3-3",
+   "substitutes": [
+    {
+     "name": "Maicon",
+     "number": 3,
+     "position": "Defender",
+     "id": 7133098
+    },
+    {
+     "name": "Alejandro Ararat",
+     "number": 15,
+     "position": "Midfielder",
+     "id": null
+    },
+    {
+     "name": "Tissi",
+     "number": 50,
+     "position": "Midfielder",
+     "id": 81397246
+    },
+    {
+     "name": "Felipe Jonatan",
+     "number": 6,
+     "position": "Defender",
+     "id": 1608383
+    },
+    {
+     "name": "Rodrigo Rodrigues",
+     "number": 99,
+     "position": "Forward",
+     "id": 8711220
+    },
+    {
+     "name": "Gustavo",
+     "number": 39,
+     "position": "Midfielder",
+     "id": 47984755
+    },
+    {
+     "name": "Lucas Taverna",
+     "number": 86,
+     "position": "Defender",
+     "id": 81398051
+    },
+    {
+     "name": "Paulo Roberto",
+     "number": 18,
+     "position": "Midfielder",
+     "id": 101701439
+    },
+    {
+     "name": "Pedro Rangel",
+     "number": 22,
+     "position": "Goalkeeper",
+     "id": 47262509
+    },
+    {
+     "name": "Vini Paulista",
+     "number": 36,
+     "position": "Forward",
+     "id": 49829493
+    },
+    {
+     "name": "Richard",
+     "number": 25,
+     "position": "Midfielder",
+     "id": 1648794
+    },
+    {
+     "name": "J. Lavega",
+     "number": 7,
+     "position": "Forward",
+     "id": 50806763
+    }
+   ],
+   "initialLineup": [
+    [
+     {
+      "name": "Pedro Luccas",
+      "number": 1,
+      "position": "Goalkeeper",
+      "id": 68558945
+     }
+    ],
+    [
+     {
+      "name": "Tiago Cóser",
+      "number": 23,
+      "position": "Defender",
+      "id": 49109340
+     },
+     {
+      "name": "Jacy",
+      "number": 55,
+      "position": "Defender",
+      "id": 1551067
+     },
+     {
+      "name": "Bruno Melo",
+      "number": 26,
+      "position": "Defender",
+      "id": 1677130
+     },
+     {
+      "name": "Tinga",
+      "number": 2,
+      "position": "Defender",
+      "id": 1676647
+     }
+    ],
+    [
+     {
+      "name": "N. Fonseca",
+      "number": 5,
+      "position": "Midfielder",
+      "id": 4941244
+     },
+     {
+      "name": "Thiago Santos",
+      "number": 21,
+      "position": "Midfielder",
+      "id": 1597918
+     },
+     {
+      "name": "S. Gómez",
+      "number": 19,
+      "position": "Midfielder",
+      "id": 2143064
+     }
+    ],
+    [
+     {
+      "name": "Pedro Rocha",
+      "number": 32,
+      "position": "Forward",
+      "id": 1627220
+     },
+     {
+      "name": "Josué",
+      "number": 10,
+      "position": "Forward",
+      "id": 346304
+     },
+     {
+      "name": "Breno Lopes",
+      "number": 77,
+      "position": "Forward",
+      "id": 8688680
+     }
+    ]
+   ],
+   "id": 125881,
+   "logo": "https://highlightly.net/soccer/images/teams/125881.png",
+   "name": "Coritiba"
+  },
+  "awayTeam": {
+   "formation": "4-3-3",
+   "substitutes": [
+    {
+     "name": "Evertton Araújo",
+     "number": 52,
+     "position": "Midfielder",
+     "id": 53557448
+    },
+    {
+     "name": "Jorginho",
+     "number": 21,
+     "position": "Midfielder",
+     "id": 368683
+    },
+    {
+     "name": "Johnny Góes",
+     "number": 77,
+     "position": "Defender",
+     "id": 82551294
+    },
+    {
+     "name": "A. Valencia",
+     "number": 14,
+     "position": "Forward",
+     "id": 31934021
+    },
+    {
+     "name": "G. Varela",
+     "number": 2,
+     "position": "Defender",
+     "id": 207844
+    },
+    {
+     "name": "Danilo",
+     "number": 13,
+     "position": "Defender",
+     "id": 99652
+    },
+    {
+     "name": "G. de Arrascaeta",
+     "number": 10,
+     "position": "Midfielder",
+     "id": 420686
+    },
+    {
+     "name": "João Victor Cunha",
+     "number": 61,
+     "position": "Defender",
+     "id": 72329887
+    },
+    {
+     "name": "N. de la Cruz",
+     "number": 18,
+     "position": "Midfielder",
+     "id": 965349
+    },
+    {
+     "name": "Saúl",
+     "number": 8,
+     "position": "Midfielder",
+     "id": 7882
+    },
+    {
+     "name": "Samuel Lino",
+     "number": 16,
+     "position": "Midfielder",
+     "id": 20436850
+    },
+    {
+     "name": "Dyogo",
+     "number": 49,
+     "position": "Goalkeeper",
+     "id": 59905517
+    }
+   ],
+   "initialLineup": [
+    [
+     {
+      "name": "Andrew",
+      "number": 42,
+      "position": "Goalkeeper",
+      "id": 12965162
+     }
+    ],
+    [
+     {
+      "name": "Ayrton Lucas",
+      "number": 6,
+      "position": "Defender",
+      "id": 285285
+     },
+     {
+      "name": "Vitão",
+      "number": 44,
+      "position": "Defender",
+      "id": 1595503
+     },
+     {
+      "name": "Léo Ortiz",
+      "number": 3,
+      "position": "Defender",
+      "id": 1522892
+     },
+     {
+      "name": "Emerson Royal",
+      "number": 22,
+      "position": "Defender",
+      "id": 252280
+     }
+    ],
+    [
+     {
+      "name": "Lucas Paquetá",
+      "number": 11,
+      "position": "Midfielder",
+      "id": 265160
+     },
+     {
+      "name": "E. Pulgar",
+      "number": 5,
+      "position": "Midfielder",
+      "id": 412314
+     },
+     {
+      "name": "J. Freitas",
+      "number": 30,
+      "position": "Midfielder",
+      "id": 90210708
+     }
+    ],
+    [
+     {
+      "name": "J. Carrascal",
+      "number": 15,
+      "position": "Forward",
+      "id": 965188
+     },
+     {
+      "name": "Pedro",
+      "number": 9,
+      "position": "Forward",
+      "id": 1661835
+     },
+     {
+      "name": "Luiz Araújo",
+      "number": 7,
+      "position": "Forward",
+      "id": 3580472
+     }
+    ]
+   ],
+   "id": 108861,
+   "logo": "https://highlightly.net/soccer/images/teams/108861.png",
+   "name": "Flamengo"
+  }
+ },
+ "_coletado_em": "2026-11-29T18:45:28.137632+00:00"
+}
