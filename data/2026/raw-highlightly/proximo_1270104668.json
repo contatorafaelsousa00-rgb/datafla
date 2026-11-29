@@ -12,7 +12,7 @@
   },
   "forecast": {
    "status": "cloudy",
-   "temperature": "27.08°C"
+   "temperature": "26.55°C"
   },
   "events": [],
   "predictions": {
@@ -49,6 +49,17 @@
       "away": "4.13%",
       "draw": "8.35%",
       "home": "87.51%"
+     }
+    },
+    {
+     "type": "prematch",
+     "modelType": "three-way",
+     "description": "Flamengo is most likely to win the game against Chapecoense.",
+     "generatedAt": "2026-11-29T11:19:03.351Z",
+     "probabilities": {
+      "away": "4.15%",
+      "draw": "8.18%",
+      "home": "87.67%"
      }
     }
    ]
@@ -109,5 +120,5 @@
   },
   "news": []
  },
- "_coletado_em": "2026-11-28T19:01:07.782681+00:00"
+ "_coletado_em": "2026-11-29T21:15:35.290876+00:00"
 }

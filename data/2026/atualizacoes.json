@@ -1523,5 +1523,23 @@
   "requisicoes": 2,
   "cota_restante": 43,
   "erro": null
+ },
+ {
+  "quando": "2026-11-29T21:15:43+00:00",
+  "origem": "disparo externo / manual",
+  "motivo": "jogo contra Coritiba já terminou e ainda não foi baixado",
+  "novos": [
+   {
+    "adversario": "Coritiba",
+    "data_utc": "2026-11-29T19:00:00.000Z",
+    "competicao": "Serie A"
+   }
+  ],
+  "recoletados": [],
+  "encerrados": 67,
+  "pendentes": 0,
+  "requisicoes": 13,
+  "cota_restante": 30,
+  "erro": null
  }
 ]

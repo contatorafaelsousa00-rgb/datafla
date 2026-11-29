@@ -28,13 +28,13 @@
       },
       "total": {
        "wins": 24,
-       "draws": 8,
-       "games": 36,
+       "draws": 9,
+       "games": 37,
        "loses": 4,
-       "scoredGoals": 74,
-       "receivedGoals": 31
+       "scoredGoals": 76,
+       "receivedGoals": 33
       },
-      "points": 80,
+      "points": 81,
       "position": 1
      },
      {
@@ -171,12 +171,12 @@
      },
      {
       "away": {
-       "wins": 6,
+       "wins": 7,
        "draws": 6,
-       "games": 18,
+       "games": 19,
        "loses": 6,
-       "scoredGoals": 24,
-       "receivedGoals": 26
+       "scoredGoals": 26,
+       "receivedGoals": 27
       },
       "home": {
        "wins": 8,
@@ -192,15 +192,48 @@
        "name": "Bahia"
       },
       "total": {
-       "wins": 14,
+       "wins": 15,
        "draws": 12,
-       "games": 36,
+       "games": 37,
        "loses": 10,
-       "scoredGoals": 50,
-       "receivedGoals": 46
+       "scoredGoals": 52,
+       "receivedGoals": 47
       },
-      "points": 54,
+      "points": 57,
       "position": 6
+     },
+     {
+      "away": {
+       "wins": 7,
+       "draws": 4,
+       "games": 18,
+       "loses": 7,
+       "scoredGoals": 28,
+       "receivedGoals": 28
+      },
+      "home": {
+       "wins": 6,
+       "draws": 7,
+       "games": 18,
+       "loses": 5,
+       "scoredGoals": 23,
+       "receivedGoals": 23
+      },
+      "team": {
+       "id": 109712,
+       "logo": "https://highlightly.net/soccer/images/teams/109712.png",
+       "name": "Santos"
+      },
+      "total": {
+       "wins": 14,
+       "draws": 11,
+       "games": 37,
+       "loses": 12,
+       "scoredGoals": 54,
+       "receivedGoals": 53
+      },
+      "points": 53,
+      "position": 7
      },
      {
       "away": {
@@ -233,7 +266,7 @@
        "receivedGoals": 41
       },
       "points": 52,
-      "position": 7
+      "position": 8
      },
      {
       "away": {
@@ -264,39 +297,6 @@
        "loses": 14,
        "scoredGoals": 46,
        "receivedGoals": 41
-      },
-      "points": 50,
-      "position": 8
-     },
-     {
-      "away": {
-       "wins": 7,
-       "draws": 4,
-       "games": 18,
-       "loses": 7,
-       "scoredGoals": 28,
-       "receivedGoals": 28
-      },
-      "home": {
-       "wins": 6,
-       "draws": 7,
-       "games": 18,
-       "loses": 5,
-       "scoredGoals": 23,
-       "receivedGoals": 23
-      },
-      "team": {
-       "id": 109712,
-       "logo": "https://highlightly.net/soccer/images/teams/109712.png",
-       "name": "Santos"
-      },
-      "total": {
-       "wins": 13,
-       "draws": 11,
-       "games": 36,
-       "loses": 12,
-       "scoredGoals": 51,
-       "receivedGoals": 51
       },
       "points": 50,
       "position": 9
@@ -391,13 +391,13 @@
       },
       "total": {
        "wins": 12,
-       "draws": 9,
-       "games": 36,
+       "draws": 10,
+       "games": 37,
        "loses": 15,
-       "scoredGoals": 41,
-       "receivedGoals": 52
+       "scoredGoals": 43,
+       "receivedGoals": 54
       },
-      "points": 45,
+      "points": 46,
       "position": 12
      },
      {
@@ -425,10 +425,10 @@
       "total": {
        "wins": 12,
        "draws": 8,
-       "games": 36,
-       "loses": 16,
-       "scoredGoals": 42,
-       "receivedGoals": 54
+       "games": 37,
+       "loses": 17,
+       "scoredGoals": 44,
+       "receivedGoals": 57
       },
       "points": 44,
       "position": 13
@@ -445,10 +445,10 @@
       "home": {
        "wins": 7,
        "draws": 7,
-       "games": 18,
-       "loses": 4,
-       "scoredGoals": 28,
-       "receivedGoals": 23
+       "games": 19,
+       "loses": 5,
+       "scoredGoals": 29,
+       "receivedGoals": 25
       },
       "team": {
        "id": 102904,
@@ -458,10 +458,10 @@
       "total": {
        "wins": 11,
        "draws": 10,
-       "games": 36,
-       "loses": 15,
-       "scoredGoals": 47,
-       "receivedGoals": 58
+       "games": 37,
+       "loses": 16,
+       "scoredGoals": 48,
+       "receivedGoals": 60
       },
       "points": 43,
       "position": 14
@@ -674,5 +674,5 @@
    "season": 2026
   }
  },
- "_coletado_em": "2026-11-28T19:01:11.865376+00:00"
+ "_coletado_em": "2026-11-29T21:15:43.165645+00:00"
 }
