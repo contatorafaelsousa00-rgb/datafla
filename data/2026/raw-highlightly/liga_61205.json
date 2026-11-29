@@ -554,12 +554,12 @@
     "logo": "https://highlightly.net/soccer/images/countries/BR.svg"
    },
    "state": {
-    "clock": null,
+    "clock": 55,
     "score": {
-     "current": null,
+     "current": "0 - 1",
      "penalties": null
     },
-    "description": "Not started"
+    "description": "Second half"
    },
    "awayTeam": {
     "id": 101202,
@@ -12921,5 +12921,5 @@
    }
   }
  ],
- "_coletado_em": "2026-11-28T01:15:37.434480+00:00"
+ "_coletado_em": "2026-11-29T01:15:44.352413+00:00"
 }
