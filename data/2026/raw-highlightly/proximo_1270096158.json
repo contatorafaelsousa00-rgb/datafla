@@ -7,12 +7,12 @@
    "capacity": "40502"
   },
   "referee": {
-   "name": null,
-   "nationality": null
+   "name": "Mendes de Salles Nascimento Filho, Fernando Antonio",
+   "nationality": "Brazil"
   },
   "forecast": {
    "status": "cloudy",
-   "temperature": "22.12°C"
+   "temperature": "20.85°C"
   },
   "events": [],
   "predictions": {
@@ -94,6 +94,17 @@
       "draw": "22.99%",
       "home": "22.31%"
      }
+    },
+    {
+     "type": "prematch",
+     "modelType": "three-way",
+     "description": "Flamengo is most likely to win the game against Coritiba.",
+     "generatedAt": "2026-11-29T10:38:51.779Z",
+     "probabilities": {
+      "away": "56.76%",
+      "draw": "23.32%",
+      "home": "19.92%"
+     }
     }
    ]
   },
@@ -153,5 +164,5 @@
   },
   "news": []
  },
- "_coletado_em": "2026-11-29T07:30:54.252796+00:00"
+ "_coletado_em": "2026-11-29T13:45:27.767809+00:00"
 }

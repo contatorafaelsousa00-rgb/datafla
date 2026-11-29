@@ -1475,5 +1475,17 @@
   "requisicoes": 3,
   "cota_restante": 61,
   "erro": null
+ },
+ {
+  "quando": "2026-11-29T13:45:27+00:00",
+  "origem": "disparo externo / manual",
+  "motivo": "jogo contra Coritiba em menos de 24 h: renova previsão, árbitro e clima",
+  "novos": [],
+  "recoletados": [],
+  "encerrados": 66,
+  "pendentes": 0,
+  "requisicoes": 3,
+  "cota_restante": 58,
+  "erro": null
  }
 ]
