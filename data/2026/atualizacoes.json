@@ -1541,5 +1541,17 @@
   "requisicoes": 13,
   "cota_restante": 30,
   "erro": null
+ },
+ {
+  "quando": "2026-11-30T00:30:58+00:00",
+  "origem": "disparo externo / manual",
+  "motivo": "3 jogo(s) do Brasileirão terminaram depois da última tabela: renova a rodada",
+  "novos": [],
+  "recoletados": [],
+  "encerrados": 67,
+  "pendentes": 0,
+  "requisicoes": 9,
+  "cota_restante": 91,
+  "erro": null
  }
 ]
