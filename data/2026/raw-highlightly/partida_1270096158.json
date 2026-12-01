@@ -517,160 +517,160 @@
     },
     "statistics": [
      {
-      "displayName": "Expected Goals",
-      "value": 0.83
+      "value": 0.83,
+      "displayName": "Expected Goals"
      },
      {
-      "displayName": "Big Chances Created",
-      "value": 3
+      "value": 3,
+      "displayName": "Big Chances Created"
      },
      {
-      "displayName": "Attacks",
-      "value": 69
+      "value": 69,
+      "displayName": "Attacks"
      },
      {
-      "displayName": "Free Kicks",
-      "value": 11
+      "value": 11,
+      "displayName": "Free Kicks"
      },
      {
-      "displayName": "Expected Assists",
-      "value": 0.49
+      "value": 0.49,
+      "displayName": "Expected Assists"
      },
      {
-      "displayName": "Successful Crosses",
-      "value": 4
+      "value": 4,
+      "displayName": "Successful Crosses"
      },
      {
-      "displayName": "Crosses",
-      "value": 12
+      "value": 12,
+      "displayName": "Crosses"
      },
      {
-      "displayName": "Passes Own Half",
-      "value": 185
+      "value": 185,
+      "displayName": "Passes Own Half"
      },
      {
-      "displayName": "Passes Opposition Half",
-      "value": 190
+      "value": 190,
+      "displayName": "Passes Opposition Half"
      },
      {
-      "displayName": "Successful Long Passes",
-      "value": 23
+      "value": 23,
+      "displayName": "Successful Long Passes"
      },
      {
-      "displayName": "Long Passes",
-      "value": 47
+      "value": 47,
+      "displayName": "Long Passes"
      },
      {
-      "displayName": "Throw-Ins",
-      "value": 10
+      "value": 10,
+      "displayName": "Throw-Ins"
      },
      {
-      "displayName": "Key Passes",
-      "value": 14
+      "value": 14,
+      "displayName": "Key Passes"
      },
      {
-      "displayName": "Passes Into Final Third",
-      "value": 58
+      "value": 58,
+      "displayName": "Passes Into Final Third"
      },
      {
-      "displayName": "Backward Passes",
-      "value": 57
+      "value": 57,
+      "displayName": "Backward Passes"
      },
      {
-      "displayName": "Goal Kicks",
-      "value": 12
+      "value": 12,
+      "displayName": "Goal Kicks"
      },
      {
-      "displayName": "Interceptions",
-      "value": 7
+      "value": 7,
+      "displayName": "Interceptions"
      },
      {
-      "displayName": "Successful Tackles",
-      "value": 13
+      "value": 13,
+      "displayName": "Successful Tackles"
      },
      {
-      "displayName": "Tackles",
-      "value": 20
+      "value": 20,
+      "displayName": "Tackles"
      },
      {
-      "displayName": "Clearances",
-      "value": 28
+      "value": 28,
+      "displayName": "Clearances"
      },
      {
-      "displayName": "Successful Aerial Duels",
-      "value": 7
+      "value": 7,
+      "displayName": "Successful Aerial Duels"
      },
      {
-      "displayName": "Aerial Duels",
-      "value": 14
+      "value": 14,
+      "displayName": "Aerial Duels"
      },
      {
-      "displayName": "Successful Dribbles",
-      "value": 3
+      "value": 3,
+      "displayName": "Successful Dribbles"
      },
      {
-      "displayName": "Dribbles",
-      "value": 7
+      "value": 7,
+      "displayName": "Dribbles"
      },
      {
-      "displayName": "Shots accuracy",
-      "value": 0.44
+      "value": 0.44,
+      "displayName": "Shots accuracy"
      },
      {
-      "displayName": "Failed passes",
-      "value": 58
+      "value": 58,
+      "displayName": "Failed passes"
      },
      {
-      "displayName": "Possession",
-      "value": 0.36
+      "value": 0.36,
+      "displayName": "Possession"
      },
      {
-      "displayName": "Shots on target",
-      "value": 7
+      "value": 7,
+      "displayName": "Shots on target"
      },
      {
-      "displayName": "Corners",
-      "value": 2
+      "value": 2,
+      "displayName": "Corners"
      },
      {
-      "displayName": "Offsides",
-      "value": 2
+      "value": 2,
+      "displayName": "Offsides"
      },
      {
-      "displayName": "Successful passes",
-      "value": 305
+      "value": 305,
+      "displayName": "Successful passes"
      },
      {
-      "displayName": "Red cards",
-      "value": 0
+      "value": 0,
+      "displayName": "Red cards"
      },
      {
-      "displayName": "Shots off target",
-      "value": 4
+      "value": 4,
+      "displayName": "Shots off target"
      },
      {
-      "displayName": "Blocked shots",
-      "value": 5
+      "value": 5,
+      "displayName": "Blocked shots"
      },
      {
-      "displayName": "Shots within penalty area",
-      "value": 6
+      "value": 6,
+      "displayName": "Shots within penalty area"
      },
      {
-      "displayName": "Total passes",
-      "value": 363
+      "value": 363,
+      "displayName": "Total passes"
      },
      {
-      "displayName": "Goalkeeper saves",
-      "value": 6
+      "value": 6,
+      "displayName": "Goalkeeper saves"
      },
      {
-      "displayName": "Fouls",
-      "value": 16
+      "value": 16,
+      "displayName": "Fouls"
      },
      {
-      "displayName": "Yellow cards",
-      "value": 3
+      "value": 3,
+      "displayName": "Yellow cards"
      },
      {
       "value": 10,
@@ -686,160 +686,160 @@
     },
     "statistics": [
      {
-      "displayName": "Expected Goals",
-      "value": 2.71
+      "value": 2.71,
+      "displayName": "Expected Goals"
      },
      {
-      "displayName": "Big Chances Created",
-      "value": 2
+      "value": 2,
+      "displayName": "Big Chances Created"
      },
      {
-      "displayName": "Attacks",
-      "value": 113
+      "value": 113,
+      "displayName": "Attacks"
      },
      {
-      "displayName": "Free Kicks",
-      "value": 13
+      "value": 13,
+      "displayName": "Free Kicks"
      },
      {
-      "displayName": "Expected Assists",
-      "value": 1.95
+      "value": 1.95,
+      "displayName": "Expected Assists"
      },
      {
-      "displayName": "Successful Crosses",
-      "value": 4
+      "value": 4,
+      "displayName": "Successful Crosses"
      },
      {
-      "displayName": "Crosses",
-      "value": 20
+      "value": 20,
+      "displayName": "Crosses"
      },
      {
-      "displayName": "Passes Own Half",
-      "value": 250
+      "value": 250,
+      "displayName": "Passes Own Half"
      },
      {
-      "displayName": "Passes Opposition Half",
-      "value": 413
+      "value": 413,
+      "displayName": "Passes Opposition Half"
      },
      {
-      "displayName": "Successful Long Passes",
-      "value": 10
+      "value": 10,
+      "displayName": "Successful Long Passes"
      },
      {
-      "displayName": "Long Passes",
-      "value": 22
+      "value": 22,
+      "displayName": "Long Passes"
      },
      {
-      "displayName": "Throw-Ins",
-      "value": 14
+      "value": 14,
+      "displayName": "Throw-Ins"
      },
      {
-      "displayName": "Key Passes",
-      "value": 17
+      "value": 17,
+      "displayName": "Key Passes"
      },
      {
-      "displayName": "Passes Into Final Third",
-      "value": 167
+      "value": 167,
+      "displayName": "Passes Into Final Third"
      },
      {
-      "displayName": "Backward Passes",
-      "value": 94
+      "value": 94,
+      "displayName": "Backward Passes"
      },
      {
-      "displayName": "Goal Kicks",
-      "value": 9
+      "value": 9,
+      "displayName": "Goal Kicks"
      },
      {
-      "displayName": "Interceptions",
-      "value": 14
+      "value": 14,
+      "displayName": "Interceptions"
      },
      {
-      "displayName": "Successful Tackles",
-      "value": 4
+      "value": 4,
+      "displayName": "Successful Tackles"
      },
      {
-      "displayName": "Tackles",
-      "value": 11
+      "value": 11,
+      "displayName": "Tackles"
      },
      {
-      "displayName": "Clearances",
-      "value": 11
+      "value": 11,
+      "displayName": "Clearances"
      },
      {
-      "displayName": "Successful Aerial Duels",
-      "value": 7
+      "value": 7,
+      "displayName": "Successful Aerial Duels"
      },
      {
-      "displayName": "Aerial Duels",
-      "value": 14
+      "value": 14,
+      "displayName": "Aerial Duels"
      },
      {
-      "displayName": "Successful Dribbles",
-      "value": 5
+      "value": 5,
+      "displayName": "Successful Dribbles"
      },
      {
-      "displayName": "Dribbles",
-      "value": 16
+      "value": 16,
+      "displayName": "Dribbles"
      },
      {
-      "displayName": "Shots accuracy",
-      "value": 0.35
+      "value": 0.35,
+      "displayName": "Shots accuracy"
      },
      {
-      "displayName": "Failed passes",
-      "value": 52
+      "value": 52,
+      "displayName": "Failed passes"
      },
      {
-      "displayName": "Possession",
-      "value": 0.64
+      "value": 0.64,
+      "displayName": "Possession"
      },
      {
-      "displayName": "Shots on target",
-      "value": 7
+      "value": 7,
+      "displayName": "Shots on target"
      },
      {
-      "displayName": "Corners",
-      "value": 5
+      "value": 5,
+      "displayName": "Corners"
      },
      {
-      "displayName": "Offsides",
-      "value": 1
+      "value": 1,
+      "displayName": "Offsides"
      },
      {
-      "displayName": "Successful passes",
-      "value": 591
+      "value": 591,
+      "displayName": "Successful passes"
      },
      {
-      "displayName": "Red cards",
-      "value": 0
+      "value": 0,
+      "displayName": "Red cards"
      },
      {
-      "displayName": "Shots off target",
-      "value": 9
+      "value": 9,
+      "displayName": "Shots off target"
      },
      {
-      "displayName": "Blocked shots",
-      "value": 4
+      "value": 4,
+      "displayName": "Blocked shots"
      },
      {
-      "displayName": "Shots within penalty area",
-      "value": 16
+      "value": 16,
+      "displayName": "Shots within penalty area"
      },
      {
-      "displayName": "Total passes",
-      "value": 643
+      "value": 643,
+      "displayName": "Total passes"
      },
      {
-      "displayName": "Goalkeeper saves",
-      "value": 5
+      "value": 5,
+      "displayName": "Goalkeeper saves"
      },
      {
-      "displayName": "Fouls",
-      "value": 11
+      "value": 11,
+      "displayName": "Fouls"
      },
      {
-      "displayName": "Yellow cards",
-      "value": 1
+      "value": 1,
+      "displayName": "Yellow cards"
      },
      {
       "value": 4,
@@ -888,12 +888,12 @@
      ]
     },
     {
-     "name": "Erick Pulgar",
+     "name": "Lucas Paquetá",
      "position": "Midfielder",
      "statistics": [
       {
        "name": "Expected Goals",
-       "value": 0.04
+       "value": 0.02
       },
       {
        "name": "Shots On Target",
@@ -901,7 +901,7 @@
       },
       {
        "name": "Minutes",
-       "value": 57
+       "value": 90
       }
      ]
     },
@@ -1319,7 +1319,7 @@
       "expectedGoalsOnTargetConceded": null,
       "expectedGoalsPrevented": null
      },
-     "matchRating": "7.14",
+     "matchRating": "7.13",
      "shirtNumber": 1,
      "isSubstitute": false,
      "minutesPlayed": 90,
@@ -1371,7 +1371,7 @@
       "expectedGoalsOnTargetConceded": null,
       "expectedGoalsPrevented": null
      },
-     "matchRating": "7.65",
+     "matchRating": "7.61",
      "shirtNumber": 2,
      "isSubstitute": false,
      "minutesPlayed": 90,
@@ -1423,7 +1423,7 @@
       "expectedGoalsOnTargetConceded": null,
       "expectedGoalsPrevented": null
      },
-     "matchRating": "6.35",
+     "matchRating": "6.33",
      "shirtNumber": 26,
      "isSubstitute": false,
      "minutesPlayed": 68,
@@ -1447,7 +1447,7 @@
       "shotsTotal": 1,
       "cardsYellow": 0,
       "goalsScored": 0,
-      "passesTotal": 32,
+      "passesTotal": 33,
       "fouledOthers": 1,
       "passesFailed": 5,
       "tacklesTotal": 4,
@@ -1457,13 +1457,13 @@
       "shotsOnTarget": 1,
       "dribblesFailed": 0,
       "fouledByOthers": 1,
-      "passesAccuracy": "84.38 %",
+      "passesAccuracy": "84.85 %",
       "penaltiesTotal": 0,
       "shotsOffTarget": 0,
       "duelSuccessRate": "70.00 %",
       "penaltiesMissed": 0,
       "penaltiesScored": 0,
-      "passesSuccessful": 27,
+      "passesSuccessful": 28,
       "cardsSecondYellow": 0,
       "penaltiesAccuracy": "0.00 %",
       "dribbleSuccessRate": "0.00 %",
@@ -1475,7 +1475,7 @@
       "expectedGoalsOnTargetConceded": null,
       "expectedGoalsPrevented": null
      },
-     "matchRating": "6.63",
+     "matchRating": "6.53",
      "shirtNumber": 55,
      "isSubstitute": false,
      "minutesPlayed": 90,
@@ -1527,7 +1527,7 @@
       "expectedGoalsOnTargetConceded": null,
       "expectedGoalsPrevented": null
      },
-     "matchRating": "6.06",
+     "matchRating": "6.05",
      "shirtNumber": 23,
      "isSubstitute": false,
      "minutesPlayed": 90,
@@ -1603,7 +1603,7 @@
       "shotsTotal": 0,
       "cardsYellow": 1,
       "goalsScored": 0,
-      "passesTotal": 26,
+      "passesTotal": 25,
       "fouledOthers": 2,
       "passesFailed": 2,
       "tacklesTotal": 4,
@@ -1613,13 +1613,13 @@
       "shotsOnTarget": 0,
       "dribblesFailed": 2,
       "fouledByOthers": 1,
-      "passesAccuracy": "92.31 %",
+      "passesAccuracy": "92.00 %",
       "penaltiesTotal": 0,
       "shotsOffTarget": 0,
       "duelSuccessRate": "50.00 %",
       "penaltiesMissed": 0,
       "penaltiesScored": 0,
-      "passesSuccessful": 24,
+      "passesSuccessful": 23,
       "cardsSecondYellow": 0,
       "penaltiesAccuracy": "0.00 %",
       "dribbleSuccessRate": "0.00 %",
@@ -1631,7 +1631,7 @@
       "expectedGoalsOnTargetConceded": null,
       "expectedGoalsPrevented": null
      },
-     "matchRating": "6.42",
+     "matchRating": "6.49",
      "shirtNumber": 21,
      "isSubstitute": false,
      "minutesPlayed": 78,
@@ -1735,7 +1735,7 @@
       "expectedGoalsOnTargetConceded": null,
       "expectedGoalsPrevented": null
      },
-     "matchRating": "6.65",
+     "matchRating": "6.70",
      "shirtNumber": 77,
      "isSubstitute": false,
      "minutesPlayed": 59,
@@ -1759,7 +1759,7 @@
       "shotsTotal": 6,
       "cardsYellow": 0,
       "goalsScored": 1,
-      "passesTotal": 63,
+      "passesTotal": 64,
       "fouledOthers": 0,
       "passesFailed": 9,
       "tacklesTotal": 0,
@@ -1769,13 +1769,13 @@
       "shotsOnTarget": 3,
       "dribblesFailed": 0,
       "fouledByOthers": 2,
-      "passesAccuracy": "85.71 %",
+      "passesAccuracy": "85.94 %",
       "penaltiesTotal": 0,
       "shotsOffTarget": 3,
       "duelSuccessRate": "60.00 %",
       "penaltiesMissed": 0,
       "penaltiesScored": 0,
-      "passesSuccessful": 54,
+      "passesSuccessful": 55,
       "cardsSecondYellow": 0,
       "penaltiesAccuracy": "0.00 %",
       "dribbleSuccessRate": "100.00 %",
@@ -1787,7 +1787,7 @@
       "expectedGoalsOnTargetConceded": null,
       "expectedGoalsPrevented": null
      },
-     "matchRating": "8.97",
+     "matchRating": "9.01",
      "shirtNumber": 10,
      "isSubstitute": false,
      "minutesPlayed": 90,
@@ -1839,7 +1839,7 @@
       "expectedGoalsOnTargetConceded": null,
       "expectedGoalsPrevented": null
      },
-     "matchRating": "6.35",
+     "matchRating": "6.40",
      "shirtNumber": 32,
      "isSubstitute": false,
      "minutesPlayed": 90,
@@ -1891,7 +1891,7 @@
       "expectedGoalsOnTargetConceded": null,
       "expectedGoalsPrevented": null
      },
-     "matchRating": "6.77",
+     "matchRating": "6.80",
      "shirtNumber": 36,
      "isSubstitute": true,
      "minutesPlayed": 12,
@@ -1967,7 +1967,7 @@
       "shotsTotal": 0,
       "cardsYellow": 0,
       "goalsScored": 0,
-      "passesTotal": 4,
+      "passesTotal": 3,
       "fouledOthers": 0,
       "passesFailed": 0,
       "tacklesTotal": 0,
@@ -1983,7 +1983,7 @@
       "duelSuccessRate": "0.00 %",
       "penaltiesMissed": 0,
       "penaltiesScored": 0,
-      "passesSuccessful": 4,
+      "passesSuccessful": 3,
       "cardsSecondYellow": 0,
       "penaltiesAccuracy": "0.00 %",
       "dribbleSuccessRate": "0.00 %",
@@ -1995,7 +1995,7 @@
       "expectedGoalsOnTargetConceded": null,
       "expectedGoalsPrevented": null
      },
-     "matchRating": "5.95",
+     "matchRating": "5.98",
      "shirtNumber": 18,
      "isSubstitute": true,
      "minutesPlayed": 12,
@@ -2203,7 +2203,7 @@
       "expectedGoalsOnTargetConceded": null,
       "expectedGoalsPrevented": null
      },
-     "matchRating": "5.97",
+     "matchRating": "5.84",
      "shirtNumber": 6,
      "isSubstitute": true,
      "minutesPlayed": 22,
@@ -2307,7 +2307,7 @@
       "expectedGoalsOnTargetConceded": null,
       "expectedGoalsPrevented": null
      },
-     "matchRating": "6.47",
+     "matchRating": "6.44",
      "shirtNumber": 7,
      "isSubstitute": true,
      "minutesPlayed": 31,
@@ -2359,7 +2359,7 @@
       "expectedGoalsOnTargetConceded": null,
       "expectedGoalsPrevented": null
      },
-     "matchRating": "6.02",
+     "matchRating": "6.10",
      "shirtNumber": 50,
      "isSubstitute": true,
      "minutesPlayed": 12,
@@ -2437,9 +2437,9 @@
       "assists": 0,
       "cardsRed": 0,
       "duelsWon": 4,
-      "duelsLost": 1,
+      "duelsLost": 0,
       "passesKey": 0,
-      "duelsTotal": 5,
+      "duelsTotal": 4,
       "goalsSaved": 0,
       "shotsTotal": 2,
       "cardsYellow": 0,
@@ -2457,7 +2457,7 @@
       "passesAccuracy": "86.96 %",
       "penaltiesTotal": 0,
       "shotsOffTarget": 0,
-      "duelSuccessRate": "80.00 %",
+      "duelSuccessRate": "100.00 %",
       "penaltiesMissed": 0,
       "penaltiesScored": 0,
       "passesSuccessful": 20,
@@ -2472,7 +2472,7 @@
       "expectedGoalsOnTargetConceded": null,
       "expectedGoalsPrevented": null
      },
-     "matchRating": "7.75",
+     "matchRating": "7.78",
      "shirtNumber": 16,
      "isSubstitute": true,
      "minutesPlayed": 45,
@@ -2576,7 +2576,7 @@
       "expectedGoalsOnTargetConceded": null,
       "expectedGoalsPrevented": null
      },
-     "matchRating": "6.44",
+     "matchRating": "6.42",
      "shirtNumber": 21,
      "isSubstitute": true,
      "minutesPlayed": 32,
@@ -2673,14 +2673,14 @@
       "penaltiesAccuracy": "0.00 %",
       "dribbleSuccessRate": "0.00 %",
       "dribblesSuccessful": 0,
-      "interceptionsTotal": 0,
+      "interceptionsTotal": 1,
       "expectedAssists": 0.02,
       "expectedGoals": null,
       "expectedGoalsOnTarget": null,
       "expectedGoalsOnTargetConceded": null,
       "expectedGoalsPrevented": null
      },
-     "matchRating": "6.34",
+     "matchRating": "6.42",
      "shirtNumber": 14,
      "isSubstitute": true,
      "minutesPlayed": 32,
@@ -2802,13 +2802,13 @@
       "cardsRed": 0,
       "duelsWon": 1,
       "duelsLost": 3,
-      "passesKey": 3,
+      "passesKey": 2,
       "duelsTotal": 4,
       "goalsSaved": 0,
       "shotsTotal": 0,
       "cardsYellow": 0,
       "goalsScored": 0,
-      "passesTotal": 19,
+      "passesTotal": 18,
       "fouledOthers": 0,
       "passesFailed": 1,
       "tacklesTotal": 0,
@@ -2818,13 +2818,13 @@
       "shotsOnTarget": 0,
       "dribblesFailed": 0,
       "fouledByOthers": 1,
-      "passesAccuracy": "94.74 %",
+      "passesAccuracy": "94.44 %",
       "penaltiesTotal": 0,
       "shotsOffTarget": 0,
       "duelSuccessRate": "25.00 %",
       "penaltiesMissed": 0,
       "penaltiesScored": 0,
-      "passesSuccessful": 18,
+      "passesSuccessful": 17,
       "cardsSecondYellow": 0,
       "penaltiesAccuracy": "0.00 %",
       "dribbleSuccessRate": "0.00 %",
@@ -2836,7 +2836,7 @@
       "expectedGoalsOnTargetConceded": null,
       "expectedGoalsPrevented": null
      },
-     "matchRating": "6.47",
+     "matchRating": "6.23",
      "shirtNumber": 10,
      "isSubstitute": true,
      "minutesPlayed": 20,
@@ -2888,7 +2888,7 @@
       "expectedGoalsOnTargetConceded": null,
       "expectedGoalsPrevented": null
      },
-     "matchRating": "6.12",
+     "matchRating": "6.14",
      "shirtNumber": 61,
      "isSubstitute": true,
      "minutesPlayed": 8,
@@ -3096,7 +3096,7 @@
       "expectedGoalsOnTargetConceded": null,
       "expectedGoalsPrevented": null
      },
-     "matchRating": "6.39",
+     "matchRating": "6.46",
      "shirtNumber": 22,
      "isSubstitute": false,
      "minutesPlayed": 90,
@@ -3148,7 +3148,7 @@
       "expectedGoalsOnTargetConceded": null,
       "expectedGoalsPrevented": null
      },
-     "matchRating": "6.61",
+     "matchRating": "6.62",
      "shirtNumber": 3,
      "isSubstitute": false,
      "minutesPlayed": 82,
@@ -3200,7 +3200,7 @@
       "expectedGoalsOnTargetConceded": null,
       "expectedGoalsPrevented": null
      },
-     "matchRating": "6.80",
+     "matchRating": "6.88",
      "shirtNumber": 44,
      "isSubstitute": false,
      "minutesPlayed": 90,
@@ -3217,9 +3217,9 @@
       "assists": 0,
       "cardsRed": 0,
       "duelsWon": 1,
-      "duelsLost": 3,
+      "duelsLost": 4,
       "passesKey": 0,
-      "duelsTotal": 4,
+      "duelsTotal": 5,
       "goalsSaved": 0,
       "shotsTotal": 1,
       "cardsYellow": 0,
@@ -3237,7 +3237,7 @@
       "passesAccuracy": "91.89 %",
       "penaltiesTotal": 0,
       "shotsOffTarget": 1,
-      "duelSuccessRate": "25.00 %",
+      "duelSuccessRate": "20.00 %",
       "penaltiesMissed": 0,
       "penaltiesScored": 0,
       "passesSuccessful": 34,
@@ -3252,7 +3252,7 @@
       "expectedGoalsOnTargetConceded": null,
       "expectedGoalsPrevented": null
      },
-     "matchRating": "6.32",
+     "matchRating": "6.25",
      "shirtNumber": 6,
      "isSubstitute": false,
      "minutesPlayed": 90,
@@ -3304,7 +3304,7 @@
       "expectedGoalsOnTargetConceded": null,
       "expectedGoalsPrevented": null
      },
-     "matchRating": "6.75",
+     "matchRating": "6.73",
      "shirtNumber": 30,
      "isSubstitute": false,
      "minutesPlayed": 58,
@@ -3351,12 +3351,12 @@
       "dribblesSuccessful": 0,
       "interceptionsTotal": 4,
       "expectedAssists": 0.64,
-      "expectedGoals": 0.04,
+      "expectedGoals": null,
       "expectedGoalsOnTarget": null,
       "expectedGoalsOnTargetConceded": null,
       "expectedGoalsPrevented": null
      },
-     "matchRating": "7.18",
+     "matchRating": "7.23",
      "shirtNumber": 5,
      "isSubstitute": false,
      "minutesPlayed": 58,
@@ -3374,13 +3374,13 @@
       "cardsRed": 0,
       "duelsWon": 6,
       "duelsLost": 5,
-      "passesKey": 1,
+      "passesKey": 2,
       "duelsTotal": 11,
       "goalsSaved": 0,
       "shotsTotal": 2,
       "cardsYellow": 0,
       "goalsScored": 0,
-      "passesTotal": 98,
+      "passesTotal": 99,
       "fouledOthers": 2,
       "passesFailed": 7,
       "tacklesTotal": 3,
@@ -3390,13 +3390,13 @@
       "shotsOnTarget": 0,
       "dribblesFailed": 1,
       "fouledByOthers": 1,
-      "passesAccuracy": "92.86 %",
+      "passesAccuracy": "92.93 %",
       "penaltiesTotal": 0,
       "shotsOffTarget": 2,
       "duelSuccessRate": "54.55 %",
       "penaltiesMissed": 0,
       "penaltiesScored": 0,
-      "passesSuccessful": 91,
+      "passesSuccessful": 92,
       "cardsSecondYellow": 0,
       "penaltiesAccuracy": "0.00 %",
       "dribbleSuccessRate": "0.00 %",
@@ -3408,7 +3408,7 @@
       "expectedGoalsOnTargetConceded": null,
       "expectedGoalsPrevented": null
      },
-     "matchRating": "6.94",
+     "matchRating": "7.01",
      "shirtNumber": 11,
      "isSubstitute": false,
      "minutesPlayed": 90,
@@ -3460,7 +3460,7 @@
       "expectedGoalsOnTargetConceded": null,
       "expectedGoalsPrevented": null
      },
-     "matchRating": "6.73",
+     "matchRating": "6.74",
      "shirtNumber": 7,
      "isSubstitute": false,
      "minutesPlayed": 45,
@@ -3512,7 +3512,7 @@
       "expectedGoalsOnTargetConceded": 1.7,
       "expectedGoalsPrevented": -0.27
      },
-     "matchRating": "6.97",
+     "matchRating": "7.01",
      "shirtNumber": 9,
      "isSubstitute": false,
      "minutesPlayed": 90,
@@ -3564,7 +3564,7 @@
       "expectedGoalsOnTargetConceded": null,
       "expectedGoalsPrevented": null
      },
-     "matchRating": "6.17",
+     "matchRating": "6.59",
      "shirtNumber": 15,
      "isSubstitute": false,
      "minutesPlayed": 70,
@@ -3574,5 +3574,5 @@
    ]
   }
  ],
- "_coletado_em": "2026-11-29T21:15:34.403493+00:00"
+ "_coletado_em": "2026-12-01T00:45:59.057222+00:00"
 }

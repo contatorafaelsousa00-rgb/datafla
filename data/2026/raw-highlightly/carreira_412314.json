@@ -3,7 +3,7 @@
   {
    "id": 412314,
    "logo": null,
-   "name": "Erick Pulgar",
+   "name": "E. Pulgar",
    "fullName": "Erick Antonio Pulgar Farfán",
    "perCompetition": [
     {
@@ -16,12 +16,12 @@
      "ownGoals": 0,
      "redCards": 1,
      "cleanSheets": 8,
-     "gamesPlayed": 25,
+     "gamesPlayed": 26,
      "yellowCards": 9,
-     "goalsConceded": 16,
-     "minutesPlayed": 1941,
+     "goalsConceded": 17,
+     "minutesPlayed": 1999,
      "substitutedIn": 2,
-     "substitutedOut": 7,
+     "substitutedOut": 8,
      "penaltiesScored": 0,
      "secondYellowCards": 0
     },
@@ -1041,12 +1041,12 @@
      "ownGoals": 1,
      "redCards": 1,
      "cleanSheets": 71,
-     "gamesPlayed": 179,
+     "gamesPlayed": 180,
      "yellowCards": 62,
-     "goalsConceded": 98,
-     "minutesPlayed": 13250,
+     "goalsConceded": 99,
+     "minutesPlayed": 13308,
      "substitutedIn": 29,
-     "substitutedOut": 50,
+     "substitutedOut": 51,
      "penaltiesScored": 0,
      "secondYellowCards": 1
     },
@@ -1149,5 +1149,5 @@
    ]
   }
  ],
- "_coletado_em": "2026-11-23T03:46:13.724043+00:00"
+ "_coletado_em": "2026-12-01T00:46:27.754782+00:00"
 }

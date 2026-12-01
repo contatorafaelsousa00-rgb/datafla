@@ -12,15 +12,15 @@
      "goals": 4,
      "league": "Campeonato Brasileiro Série A",
      "season": "2026",
-     "assists": 3,
+     "assists": 4,
      "ownGoals": 0,
      "redCards": 2,
      "cleanSheets": 7,
-     "gamesPlayed": 29,
-     "yellowCards": 4,
-     "goalsConceded": 20,
-     "minutesPlayed": 2235,
-     "substitutedIn": 4,
+     "gamesPlayed": 30,
+     "yellowCards": 5,
+     "goalsConceded": 21,
+     "minutesPlayed": 2267,
+     "substitutedIn": 5,
      "substitutedOut": 9,
      "penaltiesScored": 4,
      "secondYellowCards": 0
@@ -1417,15 +1417,15 @@
     {
      "club": "CR Flamengo",
      "goals": 10,
-     "assists": 6,
+     "assists": 7,
      "ownGoals": 0,
      "redCards": 2,
      "cleanSheets": 24,
-     "gamesPlayed": 72,
-     "yellowCards": 13,
-     "goalsConceded": 45,
-     "minutesPlayed": 5619,
-     "substitutedIn": 9,
+     "gamesPlayed": 73,
+     "yellowCards": 14,
+     "goalsConceded": 46,
+     "minutesPlayed": 5651,
+     "substitutedIn": 10,
      "substitutedOut": 23,
      "penaltiesScored": 10,
      "secondYellowCards": 1
@@ -1545,5 +1545,5 @@
    ]
   }
  ],
- "_coletado_em": "2026-11-23T03:46:12.719290+00:00"
+ "_coletado_em": "2026-12-01T00:46:26.059284+00:00"
 }
