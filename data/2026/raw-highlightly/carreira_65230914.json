@@ -17,7 +17,7 @@
      "redCards": 1,
      "cleanSheets": 0,
      "gamesPlayed": 11,
-     "yellowCards": 1,
+     "yellowCards": 2,
      "goalsConceded": 11,
      "minutesPlayed": 779,
      "substitutedIn": 1,
@@ -605,7 +605,7 @@
      "redCards": 1,
      "cleanSheets": 0,
      "gamesPlayed": 11,
-     "yellowCards": 1,
+     "yellowCards": 2,
      "goalsConceded": 11,
      "minutesPlayed": 779,
      "substitutedIn": 1,
@@ -648,5 +648,5 @@
    ]
   }
  ],
- "_coletado_em": "2026-11-24T04:01:33.902059+00:00"
+ "_coletado_em": "2026-12-02T00:31:23.120453+00:00"
 }
