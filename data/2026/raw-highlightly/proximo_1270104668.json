@@ -7,12 +7,12 @@
    "capacity": "73139"
   },
   "referee": {
-   "name": null,
-   "nationality": null
+   "name": "Alves Batista, Edina",
+   "nationality": "Brazil"
   },
   "forecast": {
    "status": "cloudy",
-   "temperature": "27.16°C"
+   "temperature": "27.15°C"
   },
   "events": [],
   "predictions": {
@@ -83,6 +83,17 @@
       "draw": "8.32%",
       "home": "87.16%"
      }
+    },
+    {
+     "type": "prematch",
+     "modelType": "three-way",
+     "description": "Flamengo is most likely to win the game against Chapecoense.",
+     "generatedAt": "2026-12-02T09:30:09.874Z",
+     "probabilities": {
+      "away": "4.19%",
+      "draw": "8.00%",
+      "home": "87.81%"
+     }
     }
    ]
   },
@@ -142,5 +153,5 @@
   },
   "news": []
  },
- "_coletado_em": "2026-12-02T06:45:54.215564+00:00"
+ "_coletado_em": "2026-12-02T13:01:02.823456+00:00"
 }
