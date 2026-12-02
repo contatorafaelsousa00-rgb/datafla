@@ -1613,5 +1613,17 @@
   "requisicoes": 3,
   "cota_restante": 52,
   "erro": null
+ },
+ {
+  "quando": "2026-12-02T19:15:53+00:00",
+  "origem": "disparo externo / manual",
+  "motivo": "jogo contra Chapecoense em menos de 24 h: renova previsão, árbitro e clima",
+  "novos": [],
+  "recoletados": [],
+  "encerrados": 67,
+  "pendentes": 0,
+  "requisicoes": 3,
+  "cota_restante": 49,
+  "erro": null
  }
 ]
