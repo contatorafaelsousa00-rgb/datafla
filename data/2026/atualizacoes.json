@@ -1661,5 +1661,23 @@
   "requisicoes": 26,
   "cota_restante": 72,
   "erro": null
+ },
+ {
+  "quando": "2026-12-03T02:46:00+00:00",
+  "origem": "disparo externo / manual",
+  "motivo": "jogo contra Chapecoense já terminou e ainda não foi baixado",
+  "novos": [
+   {
+    "adversario": "Chapecoense",
+    "data_utc": "2026-12-03T00:30:00.000Z",
+    "competicao": "Serie A"
+   }
+  ],
+  "recoletados": [],
+  "encerrados": 68,
+  "pendentes": 0,
+  "requisicoes": 10,
+  "cota_restante": 62,
+  "erro": null
  }
 ]
