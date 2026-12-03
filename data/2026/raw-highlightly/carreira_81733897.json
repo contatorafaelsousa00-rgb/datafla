@@ -332,22 +332,6 @@
    ],
    "perClub": [
     {
-     "club": "Brazil U20",
-     "goals": 0,
-     "assists": 0,
-     "ownGoals": 0,
-     "redCards": 0,
-     "cleanSheets": 4,
-     "gamesPlayed": 4,
-     "yellowCards": 0,
-     "goalsConceded": 0,
-     "minutesPlayed": 283,
-     "substitutedIn": 1,
-     "substitutedOut": 0,
-     "penaltiesScored": 0,
-     "secondYellowCards": 0
-    },
-    {
      "club": "CR Flamengo",
      "goals": 0,
      "assists": 0,
@@ -359,6 +343,22 @@
      "goalsConceded": 6,
      "minutesPlayed": 270,
      "substitutedIn": 0,
+     "substitutedOut": 0,
+     "penaltiesScored": 0,
+     "secondYellowCards": 0
+    },
+    {
+     "club": "Brazil U20",
+     "goals": 0,
+     "assists": 0,
+     "ownGoals": 0,
+     "redCards": 0,
+     "cleanSheets": 4,
+     "gamesPlayed": 4,
+     "yellowCards": 0,
+     "goalsConceded": 0,
+     "minutesPlayed": 283,
+     "substitutedIn": 1,
      "substitutedOut": 0,
      "penaltiesScored": 0,
      "secondYellowCards": 0
@@ -382,5 +382,5 @@
    ]
   }
  ],
- "_coletado_em": "2026-11-25T23:31:26.294101+00:00"
+ "_coletado_em": "2026-12-03T00:16:10.494912+00:00"
 }
