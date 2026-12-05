@@ -107,9 +107,9 @@ def test_previsao_legivel(pagina):
 
 def test_proximo_jogo_ordem_das_secoes(pagina_escura):
     pg = pagina_escura.abrir("?aba=jogos")
-    if not pg.locator("#card-proximos tbody tr").count():
+    if not pg.locator("#card-proximos tbody tr.clicavel").count():  # sem jogo futuro fica só a linha "nenhum jogo"
         pytest.skip("sem próximos jogos")
-    pg.click("#card-proximos tbody tr >> nth=0")
+    pg.click("#card-proximos tbody tr.clicavel >> nth=0")
     pg.wait_for_selector("#modal-jogo[open] #detalhe-proximo h3")
     titulos = pg.locator("#detalhe-proximo h3").all_inner_texts()
     if "Prováveis escalações" in titulos:
@@ -192,7 +192,7 @@ def test_exportar_imagem(pagina_escura, modo):
     cabecalho = open(arquivo.path(), "rb").read(24)
     assert cabecalho[:8] == b"\x89PNG\r\n\x1a\n"
     largura, altura = struct.unpack(">II", cabecalho[16:24])
-    assert largura == 2160 and altura > 1000  # 1080 px em resolução dobrada
+    assert largura == 2160 and altura > 600  # 1080 px em resolução dobrada; sem jogos restantes a imagem é mais baixa
 
 
 def test_virada_de_ano_abre_a_ultima_temporada_com_jogos(pagina_escura):

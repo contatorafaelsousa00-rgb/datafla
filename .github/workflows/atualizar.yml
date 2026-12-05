@@ -108,9 +108,12 @@ jobs:
             echo "publicar=true" >> "$GITHUB_OUTPUT"; exit 0
           fi
           # Só a falha de uma coleta: um push que falhou foi barrado de propósito e não é publicado por aqui
-          anterior=$(gh run list --workflow atualizar.yml --status completed --limit 1 --json conclusion,event \
-            --jq '.[0] | "\(.conclusion) \(.event)"' || true)
-          if [ "${anterior%% *}" = failure ] && [ "${anterior##* }" != push ]; then
+          # Uma tentativa só: se a anterior já rodou neste mesmo commit, publicar de novo falharia igual (dez/2026: o teste
+          # do painel quebrou e cada execução de 15 em 15 min republicava e falhava, um e-mail de falha por vez).
+          anterior=$(gh run list --workflow atualizar.yml --status completed --limit 1 --json conclusion,event,headSha \
+            --jq '.[0] | "\(.conclusion) \(.event) \(.headSha)"' || true)
+          set -- $anterior
+          if [ "$1" = failure ] && [ "$2" != push ] && [ "$3" != "$(git rev-parse HEAD)" ]; then
             echo "**Publicar:** a execução anterior falhou; publica de novo os dados que já estão no repositório." >> "$GITHUB_STEP_SUMMARY"
             echo "publicar=true" >> "$GITHUB_OUTPUT"
           fi

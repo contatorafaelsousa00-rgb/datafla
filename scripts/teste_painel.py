@@ -29,7 +29,8 @@ ABAS = {
     "elenco": ["<svg"],
     "estilo": ["<svg"],
     "numeros": ["<table", "chips-jogos"],
-    "classificacao": ["<table", "lista-palpites"],
+    # sem "lista-palpites": ela some quando o Brasileirão acaba (dez/2026: 100 execuções falharam por isso)
+    "classificacao": ["<table"],
     "opiniao": ["<form"],
 }
 ERROS = re.compile(r"Uncaught|SyntaxError|ReferenceError|TypeError|Failed to load module", re.I)
