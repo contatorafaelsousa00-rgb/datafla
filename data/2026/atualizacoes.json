@@ -1697,5 +1697,23 @@
   "requisicoes": 25,
   "cota_restante": 75,
   "erro": null
+ },
+ {
+  "quando": "2026-12-05T03:15:42+00:00",
+  "origem": "disparo externo / manual",
+  "motivo": "atualização diária (última coleta há 24 h)",
+  "novos": [],
+  "recoletados": [
+   {
+    "adversario": "Chapecoense",
+    "data_utc": "2026-12-03T00:30:00.000Z",
+    "competicao": "Serie A"
+   }
+  ],
+  "encerrados": 68,
+  "pendentes": 0,
+  "requisicoes": 12,
+  "cota_restante": 88,
+  "erro": null
  }
 ]
