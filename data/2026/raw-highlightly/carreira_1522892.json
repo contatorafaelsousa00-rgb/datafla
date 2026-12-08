@@ -15,11 +15,11 @@
      "assists": 1,
      "ownGoals": 0,
      "redCards": 0,
-     "cleanSheets": 12,
-     "gamesPlayed": 32,
+     "cleanSheets": 13,
+     "gamesPlayed": 33,
      "yellowCards": 0,
      "goalsConceded": 27,
-     "minutesPlayed": 2688,
+     "minutesPlayed": 2778,
      "substitutedIn": 1,
      "substitutedOut": 5,
      "penaltiesScored": 0,
@@ -698,11 +698,11 @@
      "assists": 5,
      "ownGoals": 0,
      "redCards": 0,
-     "cleanSheets": 64,
-     "gamesPlayed": 142,
+     "cleanSheets": 65,
+     "gamesPlayed": 143,
      "yellowCards": 10,
      "goalsConceded": 92,
-     "minutesPlayed": 11466,
+     "minutesPlayed": 11556,
      "substitutedIn": 13,
      "substitutedOut": 21,
      "penaltiesScored": 0,
@@ -791,5 +791,5 @@
    ]
   }
  ],
- "_coletado_em": "2026-12-01T00:46:24.390794+00:00"
+ "_coletado_em": "2026-12-08T03:45:51.033498+00:00"
 }

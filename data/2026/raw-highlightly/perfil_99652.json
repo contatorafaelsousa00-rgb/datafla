@@ -637,6 +637,14 @@
      "absentDurationInDays": 61
     },
     {
+     "reason": "Facial fracture",
+     "season": "2027",
+     "toDate": "17.11.2026",
+     "fromDate": "14.10.2026",
+     "missedGames": 6,
+     "absentDurationInDays": 35
+    },
+    {
      "reason": "Knee problems",
      "season": "2026",
      "toDate": "31.01.2026",
@@ -751,5 +759,5 @@
    ]
   }
  ],
- "_coletado_em": "2026-12-01T00:46:15.870548+00:00"
+ "_coletado_em": "2026-12-08T03:45:34.888491+00:00"
 }

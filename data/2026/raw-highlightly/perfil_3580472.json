@@ -27,13 +27,8 @@
    "rumours": {
     "current": [
      {
-      "club": "Besiktas JK",
-      "rumourDate": "10/06/2026",
-      "transferProbability": "N/A"
-     },
-     {
-      "club": "Al-Sadd SC",
-      "rumourDate": "10/06/2026",
+      "club": "Esporte Clube Bahia",
+      "rumourDate": "05/12/2026",
       "transferProbability": "N/A"
      }
     ],
@@ -376,5 +371,5 @@
    ]
   }
  ],
- "_coletado_em": "2026-12-01T00:46:08.948510+00:00"
+ "_coletado_em": "2026-12-08T03:45:42.578696+00:00"
 }
