@@ -12,16 +12,16 @@
      "goals": 3,
      "league": "Campeonato Brasileiro Série A",
      "season": "2026",
-     "assists": 3,
+     "assists": 4,
      "ownGoals": 0,
      "redCards": 1,
      "cleanSheets": 0,
-     "gamesPlayed": 11,
+     "gamesPlayed": 12,
      "yellowCards": 2,
      "goalsConceded": 11,
-     "minutesPlayed": 779,
+     "minutesPlayed": 856,
      "substitutedIn": 1,
-     "substitutedOut": 8,
+     "substitutedOut": 9,
      "penaltiesScored": 0,
      "secondYellowCards": 0
     },
@@ -600,16 +600,16 @@
     {
      "club": "Red Bull Bragantino",
      "goals": 3,
-     "assists": 3,
+     "assists": 4,
      "ownGoals": 0,
      "redCards": 1,
      "cleanSheets": 0,
-     "gamesPlayed": 11,
+     "gamesPlayed": 12,
      "yellowCards": 2,
      "goalsConceded": 11,
-     "minutesPlayed": 779,
+     "minutesPlayed": 856,
      "substitutedIn": 1,
-     "substitutedOut": 8,
+     "substitutedOut": 9,
      "penaltiesScored": 0,
      "secondYellowCards": 0
     },
@@ -648,5 +648,5 @@
    ]
   }
  ],
- "_coletado_em": "2026-12-02T00:31:23.120453+00:00"
+ "_coletado_em": "2026-12-09T03:46:05.692906+00:00"
 }
