@@ -7,25 +7,6 @@
    "fullName": null,
    "perCompetition": [
     {
-     "club": "Shakhtar Donetsk",
-     "type": "national league",
-     "goals": 0,
-     "league": "Premier Liga",
-     "season": "26/27",
-     "assists": 0,
-     "ownGoals": 0,
-     "redCards": 0,
-     "cleanSheets": 1,
-     "gamesPlayed": 1,
-     "yellowCards": 0,
-     "goalsConceded": 0,
-     "minutesPlayed": 10,
-     "substitutedIn": 1,
-     "substitutedOut": 0,
-     "penaltiesScored": 0,
-     "secondYellowCards": 0
-    },
-    {
      "club": "Shakhtar Donetsk U21",
      "type": "national league",
      "goals": 2,
@@ -41,6 +22,25 @@
      "minutesPlayed": 304,
      "substitutedIn": 0,
      "substitutedOut": 5,
+     "penaltiesScored": 0,
+     "secondYellowCards": 0
+    },
+    {
+     "club": "Shakhtar Donetsk",
+     "type": "national league",
+     "goals": 0,
+     "league": "Premier Liga",
+     "season": "26/27",
+     "assists": 0,
+     "ownGoals": 0,
+     "redCards": 0,
+     "cleanSheets": 1,
+     "gamesPlayed": 1,
+     "yellowCards": 0,
+     "goalsConceded": 0,
+     "minutesPlayed": 10,
+     "substitutedIn": 1,
+     "substitutedOut": 0,
      "penaltiesScored": 0,
      "secondYellowCards": 0
     },
@@ -199,19 +199,19 @@
     {
      "club": "Shakhtar Donetsk UEFA U19",
      "type": "international competition",
-     "goals": 4,
+     "goals": 5,
      "league": "UEFA Youth League",
      "season": "26/27",
      "assists": 0,
      "ownGoals": 0,
      "redCards": 0,
      "cleanSheets": 1,
-     "gamesPlayed": 3,
+     "gamesPlayed": 4,
      "yellowCards": 0,
-     "goalsConceded": 5,
-     "minutesPlayed": 235,
+     "goalsConceded": 8,
+     "minutesPlayed": 318,
      "substitutedIn": 0,
-     "substitutedOut": 2,
+     "substitutedOut": 3,
      "penaltiesScored": 1,
      "secondYellowCards": 0
     },
@@ -330,17 +330,17 @@
     },
     {
      "club": "Shakhtar Donetsk UEFA U19",
-     "goals": 4,
+     "goals": 5,
      "assists": 0,
      "ownGoals": 0,
      "redCards": 0,
      "cleanSheets": 1,
-     "gamesPlayed": 3,
+     "gamesPlayed": 4,
      "yellowCards": 0,
-     "goalsConceded": 5,
-     "minutesPlayed": 235,
+     "goalsConceded": 8,
+     "minutesPlayed": 318,
      "substitutedIn": 0,
-     "substitutedOut": 2,
+     "substitutedOut": 3,
      "penaltiesScored": 1,
      "secondYellowCards": 0
     },
@@ -395,5 +395,5 @@
    ]
   }
  ],
- "_coletado_em": "2026-12-04T03:01:30.532216+00:00"
+ "_coletado_em": "2026-12-11T04:01:41.786547+00:00"
 }
