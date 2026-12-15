@@ -187,6 +187,13 @@
    ],
    "marketValue": [
     {
+     "age": 29,
+     "club": "CR Flamengo",
+     "value": 4000000,
+     "currency": "€",
+     "recordedDate": "09/12/2026"
+    },
+    {
      "age": 28,
      "club": "CR Flamengo",
      "value": 4000000,
@@ -443,5 +450,5 @@
    ]
   }
  ],
- "_coletado_em": "2026-12-08T03:45:37.794782+00:00"
+ "_coletado_em": "2026-12-15T04:30:48.520769+00:00"
 }

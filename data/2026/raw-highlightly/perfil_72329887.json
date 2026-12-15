@@ -63,6 +63,13 @@
      "club": "CR Flamengo U20",
      "value": 800000,
      "currency": "€",
+     "recordedDate": "09/12/2026"
+    },
+    {
+     "age": 19,
+     "club": "CR Flamengo U20",
+     "value": 800000,
+     "currency": "€",
      "recordedDate": "26/05/2026"
     },
     {
@@ -76,5 +83,5 @@
    "injuries": []
   }
  ],
- "_coletado_em": "2026-12-08T03:45:47.381065+00:00"
+ "_coletado_em": "2026-12-15T04:30:57.812385+00:00"
 }
