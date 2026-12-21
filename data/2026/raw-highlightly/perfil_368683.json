@@ -356,6 +356,13 @@
     {
      "age": 34,
      "club": "CR Flamengo",
+     "value": 3000000,
+     "currency": "€",
+     "recordedDate": "09/12/2026"
+    },
+    {
+     "age": 34,
+     "club": "CR Flamengo",
      "value": 3500000,
      "currency": "€",
      "recordedDate": "28/09/2026"
@@ -717,5 +724,5 @@
    ]
   }
  ],
- "_coletado_em": "2026-12-14T04:15:59.052538+00:00"
+ "_coletado_em": "2026-12-21T05:45:55.852748+00:00"
 }
