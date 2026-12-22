@@ -32,8 +32,20 @@ window.__apagadas = [];
 const linha = (id, dados) => ({ id, ref: { id }, data: () => dados });
 window.__gravado = null;
 export const doc = (db, colecao, id) => ({ colecao, id });
-export const getDoc = async () => ({ exists: () => true, data: () => ({ lesoes: {}, transmissao: {} }) });
-export const setDoc = async (ref, dados) => { window.__gravado = { ref, ...JSON.parse(JSON.stringify({ ...dados, atualizado_em: null })) }; };
+// window.__banco = documento manual/cadastros "no servidor"; window.__semLeitura = a leitura falha
+window.__banco ??= { lesoes: {}, transmissao: {} };
+const ler = async () => {
+  if (window.__semLeitura) throw { code: "unavailable" };
+  return { exists: () => true, data: () => JSON.parse(JSON.stringify(window.__banco)) };
+};
+export const getDoc = ler;
+export const runTransaction = async (db, corpo) => {
+  let gravar = null;
+  const r = await corpo({ get: ler, set: (ref, dados) => { gravar = { ref, dados: JSON.parse(JSON.stringify({ ...dados, atualizado_em: null })) }; } });
+  window.__banco = gravar.dados;
+  window.__gravado = { ref: gravar.ref, ...gravar.dados };
+  return r;
+};
 export const serverTimestamp = () => "agora";
 export const getFirestore = () => ({});
 export const collection = (db, nome) => ({ nome });
@@ -159,3 +171,37 @@ def test_admin_cadastra_lesao_e_transmissao(admin):
         pg.click("button:has-text('Salvar transmissões')")
         pg.wait_for_function("window.__gravado !== null")
         assert list(pg.evaluate("window.__gravado.transmissao").values()) == ["Globo, Premiere"]
+
+
+def _lesao(nome):
+    return {"nome": nome, "motivo": "", "volta": None}
+
+
+def test_admin_salvar_nao_apaga_o_que_mudou_no_banco(admin):
+    """Outro aparelho cadastrou depois que esta tela carregou: salvar aqui só acrescenta."""
+    pg = admin.pg
+    pg.click(".admin-menu button:has-text('Cadastros')")
+    pg.evaluate("b => { window.__banco = b }", {"lesoes": {"999": _lesao("Outro")}, "transmissao": {"888": "Globo"}})
+    valor = pg.locator(".admin-form select option").nth(1).get_attribute("value")
+    pg.select_option(".admin-form select", valor)
+    pg.click(".admin-form button:has-text('Adicionar')")
+    pg.wait_for_function("window.__gravado !== null")
+    gravado = pg.evaluate("window.__gravado")
+    assert set(gravado["lesoes"]) == {"999", valor} and gravado["transmissao"] == {"888": "Globo"}
+    pg.locator(".admin-conteudo tr", has_text="Outro").locator("button:has-text('Remover')").click()
+    pg.wait_for_function("!('999' in window.__gravado.lesoes)")
+    assert set(pg.evaluate("window.__gravado.lesoes")) == {valor}
+
+
+def test_admin_sem_leitura_dos_cadastros_nao_deixa_salvar(admin):
+    pg = admin.pg
+    pg.click(".admin-menu button:has-text('Cadastros')")
+    pg.evaluate("() => { window.__semLeitura = true }")
+    pg.click(".admin-cabecalho button:has-text('Atualizar')")
+    pg.wait_for_selector(".admin-conteudo .erro")
+    assert "unavailable" in pg.inner_text(".admin-conteudo .erro")
+    assert pg.locator(".admin-conteudo button, .admin-conteudo input").count() == 0
+    # a leitura volta: os formulários também
+    pg.evaluate("() => { window.__semLeitura = false }")
+    pg.click(".admin-cabecalho button:has-text('Atualizar')")
+    pg.wait_for_selector(".admin-form")

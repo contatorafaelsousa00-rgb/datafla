@@ -415,13 +415,21 @@ function secaoColeta() {
 
 // ---------- cadastros manuais (o que a fonte não traz) ----------
 // Documento manual/cadastros no Firestore; o site lê em manual.js. Lesão: some dos desfalques depois da volta prevista.
-async function salvarCadastros(botaoEl) {
+// `alterar(lesoes, transmissao)` muda uma cópia recém-lida do banco, dentro de uma transação: o documento é gravado inteiro,
+// e partir do que estava na tela apagaria o que foi cadastrado em outro aparelho (ou tudo, se a leitura tivesse falhado).
+async function salvarCadastros(botaoEl, alterar) {
   const antes = botaoEl?.textContent;
   if (botaoEl) { botaoEl.disabled = true; botaoEl.textContent = "Salvando…"; }
   try {
-    await fb.F.setDoc(fb.F.doc(fb.db, "manual", "cadastros"),
-      { lesoes: st.cadastros.lesoes, transmissao: st.cadastros.transmissao, atualizado_em: fb.F.serverTimestamp() });
-    st.cadastrosErro = null;
+    const ref = fb.F.doc(fb.db, "manual", "cadastros");
+    st.cadastros = await fb.F.runTransaction(fb.db, async (t) => {
+      const doc = await t.get(ref);
+      const d = doc.exists() ? doc.data() : {};
+      const novo = { lesoes: { ...d.lesoes }, transmissao: { ...d.transmissao } };
+      alterar(novo.lesoes, novo.transmissao);
+      t.set(ref, { ...novo, atualizado_em: fb.F.serverTimestamp() });
+      return novo;
+    });
     desenhar();
     return true;
   } catch (e) {
@@ -440,6 +448,12 @@ function elencoParaCadastro() {
 }
 
 function secaoCadastros() {
+  // Sem saber o que já existe, não há o que editar: os formulários só aparecem com a leitura feita
+  if (st.cadastrosErro) {
+    return { elementos: [h("article", { class: "cartao" }, h("h2", {}, "Cadastros"),
+      h("p", { class: "erro" }, `Não foi possível ler os cadastros (${st.cadastrosErro}). Nada foi apagado; clique em Atualizar para tentar de novo. `
+        + "Se for permission-denied, as regras do Firestore com a coleção manual ainda não foram publicadas."))] };
+  }
   const { lesoes, transmissao } = st.cadastros;
   const hoje = new Date().toISOString().slice(0, 10);
   const elenco = elencoParaCadastro();
@@ -453,8 +467,6 @@ function secaoCadastros() {
   const campos = new Map(proximos.map((j) => [j.id_partida, h("input", { type: "text", value: transmissao[j.id_partida] ?? "",
     placeholder: "ex.: Globo, Premiere", maxlength: 80, "aria-label": `Onde passa: ${j.adversario}` })]));
   return { elementos: [
-    st.cadastrosErro ? h("p", { class: "erro" }, `Não foi possível ler os cadastros (${st.cadastrosErro}). `
-      + "Se for permission-denied, as regras do Firestore com a coleção manual ainda não foram publicadas.") : null,
     h("article", { class: "cartao" }, h("h2", {}, "Lesões"),
       h("p", { class: "sutil" }, "A fonte não informa lesões recentes. O que for cadastrado aqui aparece nos desfalques do pré-jogo e tira o "
         + "jogador da provável escalação, até a volta prevista (sem data: até você remover)."),
@@ -463,14 +475,14 @@ function secaoCadastros() {
         h("tbody", {}, listaLesoes.map(([id, l]) => h("tr", { class: l.volta && l.volta < hoje ? "sutil" : "" },
           h("td", {}, l.nome), h("td", {}, l.motivo || "–"),
           h("td", {}, l.volta ? data(l.volta + "T12:00:00Z") + (l.volta < hoje ? " (já passou)" : "") : "sem data"),
-          h("td", {}, botao("Remover", (e) => { delete lesoes[id]; salvarCadastros(e.currentTarget); }, "botao-texto perigo"))))))
+          h("td", {}, botao("Remover", (e) => salvarCadastros(e.currentTarget, (les) => { delete les[id]; }), "botao-texto perigo"))))))
         : h("p", { class: "vazio" }, "Nenhuma lesão cadastrada."),
       h("div", { class: "acoes admin-form" }, selJogador, motivo, volta,
         botao("Adicionar", async (e) => {
           const id = selJogador.value;
           if (!id) { alert("Escolha o jogador."); return; }
-          lesoes[id] = { nome: selJogador.selectedOptions[0].textContent, motivo: motivo.value.trim(), volta: volta.value || null };
-          await salvarCadastros(e.currentTarget);
+          const lesao = { nome: selJogador.selectedOptions[0].textContent, motivo: motivo.value.trim(), volta: volta.value || null };
+          await salvarCadastros(e.currentTarget, (les) => { les[id] = lesao; });
         }, "botao-primario"))),
     h("article", { class: "cartao" }, h("h2", {}, "Onde passa"),
       h("p", { class: "sutil" }, "Transmissão dos próximos jogos (nenhuma fonte grátis tem). Aparece no banner do próximo jogo, na lista de "
@@ -482,9 +494,14 @@ function secaoCadastros() {
           h("td", {}, campos.get(j.id_partida))))))
         : h("p", { class: "vazio" }, "Nenhum jogo futuro no calendário."),
       proximos.length ? h("div", { class: "acoes" }, botao("Salvar transmissões", (e) => {
-        for (const [id, campo] of campos) { const v = campo.value.trim(); if (v) transmissao[id] = v; else delete transmissao[id]; }
-        for (const id of Object.keys(transmissao)) if (!campos.has(Number(id))) delete transmissao[id]; // jogos que já passaram
-        salvarCadastros(e.currentTarget);
+        // só os campos mudados aqui, e a limpeza só dos jogos encerrados deste calendário: os que não aparecem na tela
+        // (outra temporada, depois do 10º jogo) ficam como estão
+        const mudados = [...campos].map(([id, campo]) => [id, campo.value.trim()]).filter(([id, v]) => v !== (transmissao[id] ?? ""));
+        const encerrados = (D.calendario ?? []).filter((j) => ENCERRADO.has(j.status)).map((j) => j.id_partida);
+        salvarCadastros(e.currentTarget, (_, tv) => {
+          for (const [id, v] of mudados) { if (v) tv[id] = v; else delete tv[id]; }
+          for (const id of encerrados) delete tv[id];
+        });
       }, "botao-primario")) : null),
   ] };
 }
