@@ -373,6 +373,27 @@ def registrar_atualizacao(antes: dict, api: ClienteHighlightly | None, erro: str
     return item
 
 
+def _box_score(api: ClienteHighlightly, mid: int) -> list:
+    """Box-score do jogo; 404 = a fonte não tem (o jogo entra com placar e lances, sem jogadores)."""
+    try:
+        return api.get(f"box-score/{mid}")
+    except ErroAPI as e:
+        if e.status != 404:
+            raise
+        print(f"  box-score {mid}: a fonte não tem; o jogo fica sem jogadores.")
+        return []
+
+
+def _manter_o_que_sumiu(anterior: dict, nova: dict) -> dict:
+    """Recoleta em que a fonte devolve vazio o que já tinha mandado: fica o que estava salvo."""
+    tem_jogadores = lambda p: any(b.get("players") for b in p.get("boxscore") or [])
+    if tem_jogadores(anterior) and not tem_jogadores(nova):
+        nova = {**nova, "boxscore": anterior["boxscore"]}
+    velho = anterior.get("match") or {}
+    faltou = {c: velho[c] for c in ("events", "statistics") if velho.get(c) and not nova["match"].get(c)}
+    return {**nova, "match": {**nova["match"], **faltou}} if faltou else nova
+
+
 def cmd_detalhes(api: ClienteHighlightly):
     from . import alteracoes
 
@@ -392,16 +413,25 @@ def cmd_detalhes(api: ClienteHighlightly):
             print(f"Cota do dia no fim: {len(pendentes) - feitos} jogos ficam para a próxima coleta.")
             break
         mid = jogo["id"]
-        partida = api.get(f"matches/{mid}")
-        if isinstance(partida, list):
-            if not partida:  # (antes: IndexError derrubava a coleta) fica pendente e é tentado na próxima
+        # Erro num jogo não impede os outros, os próximos jogos e os extras: ele fica pendente e é tentado na próxima
+        # coleta (se passar de 8 h sem chegar, `conferir` abre o aviso). Cota esgotada (429) para por aqui.
+        try:
+            partida = api.get(f"matches/{mid}")
+            if isinstance(partida, list):
+                partida = partida[0] if partida else None
+            if not partida:
                 print(f"  partida {mid}: resposta vazia da fonte; fica para a próxima coleta.")
                 continue
-            partida = partida[0]
-        nova = {"match": partida, "boxscore": api.get(f"box-score/{mid}"),
-                "_coletado_em": datetime.now(timezone.utc).isoformat()}
+            nova = {"match": partida, "boxscore": _box_score(api, mid),
+                    "_coletado_em": datetime.now(timezone.utc).isoformat()}
+        except ErroAPI as e:
+            print(f"  partida {mid}: {e}; fica para a próxima coleta.")
+            if e.status == 429:
+                break
+            continue
         anterior = ler_raw(f"partida_{mid}")
         if anterior is not None:
+            nova = _manter_o_que_sumiu(anterior, nova)
             alteracoes.registrar(alteracoes.comparar(anterior, nova, normalizar, _data_jogo_raw))
         salvar_raw(f"partida_{mid}", nova)
         feitos += 1

@@ -495,3 +495,60 @@ def test_consulta_de_proximo_jogo_que_falha_nao_derruba_as_outras(tmp_path, monk
             return {"data": [1]}
     assert hl.cmd_proximo(_API()) == 0
     assert ler_raw("h2h_9") is None and ler_raw("forma_9")["data"] == {"data": [1]}
+
+
+class _APIDetalhes:
+    """Respostas por caminho; um ErroAPI na tabela é lançado."""
+    restantes_hoje = 90
+
+    def __init__(self, respostas):
+        self.respostas, self.pedidos = respostas, []
+
+    def get(self, caminho, **k):
+        self.pedidos.append(caminho)
+        r = self.respostas[caminho]
+        if isinstance(r, Exception):
+            raise r
+        return r
+
+
+def _cenario_detalhes(tmp_path, monkeypatch, *ids):
+    monkeypatch.setattr(config, "RELATORIO_DIR", tmp_path / "validacao")
+    # o de id maior é o mais recente: baixado primeiro
+    _cenario(tmp_path, monkeypatch, [_jogo(i, f"2026-10-{i:02d}T20:00:00.000Z", "Finished") for i in ids])
+
+
+def test_erro_num_jogo_nao_impede_os_outros(tmp_path, monkeypatch, capsys):
+    from coleta.api import ErroAPI, ler_raw
+    _cenario_detalhes(tmp_path, monkeypatch, 1, 2, 3)
+    box = partida()["boxscore"]
+    api = _APIDetalhes({"matches/3": ErroAPI("HTTP 500", status=500),
+                        "matches/2": [{"id": 2}], "box-score/2": ErroAPI("HTTP 404", status=404),
+                        "matches/1": [{"id": 1}], "box-score/1": box})
+    assert hl.cmd_detalhes(api) == 0
+    assert ler_raw("partida_3") is None, "fica pendente para a próxima coleta"
+    assert ler_raw("partida_2")["boxscore"] == [], "a fonte não tem box-score: o jogo entra sem jogadores"
+    assert ler_raw("partida_1")["boxscore"] == box
+    assert "HTTP 500" in capsys.readouterr().out, "o erro aparece no log"
+
+
+def test_cota_esgotada_para_os_detalhes(tmp_path, monkeypatch):
+    from coleta.api import ErroAPI
+    _cenario_detalhes(tmp_path, monkeypatch, 1, 2)
+    api = _APIDetalhes({"matches/2": ErroAPI("HTTP 429", status=429)})
+    assert hl.cmd_detalhes(api) == 0
+    assert api.pedidos == ["matches/2"]
+
+
+def test_recoleta_vazia_nao_apaga_o_que_ja_estava_salvo(tmp_path, monkeypatch):
+    from coleta.api import ler_raw, salvar_raw
+    _cenario_detalhes(tmp_path, monkeypatch, 1)
+    boa = partida()
+    boa["match"]["date"] = "2026-10-01T20:00:00.000Z"
+    salvar_raw("partida_1", {**boa, "_coletado_em": "2026-10-01T22:30:00+00:00"}, tmp_path)
+    vazia = {**boa["match"], "events": [], "statistics": []}
+    assert hl.cmd_detalhes(_APIDetalhes({"matches/1": [vazia], "box-score/1": []})) == 0
+    salvo = ler_raw("partida_1")
+    assert salvo["boxscore"] == boa["boxscore"]
+    assert salvo["match"]["events"] == boa["match"]["events"] and salvo["match"]["events"]
+    assert salvo["_coletado_em"] > "2026-10-02", "a recoleta conta como feita"
