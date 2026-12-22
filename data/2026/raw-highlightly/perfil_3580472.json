@@ -27,6 +27,11 @@
    "rumours": {
     "current": [
      {
+      "club": "Grêmio Foot-Ball Porto Alegrense",
+      "rumourDate": "19/12/2026",
+      "transferProbability": "N/A"
+     },
+     {
       "club": "Esporte Clube Bahia",
       "rumourDate": "05/12/2026",
       "transferProbability": "N/A"
@@ -164,6 +169,13 @@
     }
    ],
    "marketValue": [
+    {
+     "age": 30,
+     "club": "CR Flamengo",
+     "value": 6000000,
+     "currency": "€",
+     "recordedDate": "09/12/2026"
+    },
     {
      "age": 29,
      "club": "CR Flamengo",
@@ -371,5 +383,5 @@
    ]
   }
  ],
- "_coletado_em": "2026-12-15T04:30:53.470542+00:00"
+ "_coletado_em": "2026-12-22T06:01:24.734749+00:00"
 }
