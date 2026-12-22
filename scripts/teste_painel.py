@@ -8,6 +8,7 @@ Precisa de Chrome, Chromium ou Edge instalado (no GitHub Actions o Chrome já ve
 
 from __future__ import annotations
 
+import json
 import os
 import re
 import shutil
@@ -33,6 +34,30 @@ ABAS = {
     "classificacao": ["<table"],
     "opiniao": ["<form"],
 }
+SEM_LIGA = "tabela do Brasileirão chega"  # aviso de site/classificacao.js quando ainda não há jogos do campeonato
+
+
+def tem_liga(dados: dict) -> bool:
+    liga = dados.get("liga") or {}
+    return bool(liga.get("linhas") if isinstance(liga, dict) else liga)  # tabelas grandes vêm como {colunas, linhas}
+
+
+def esperado_por_aba(dados: dict) -> dict:
+    """ABAS ajustado aos dados: no começo do ano só há estadual, e a Classificação mostra o aviso no lugar da tabela.
+
+    Sem isso a publicação ficaria barrada do 1º jogo do ano até o Brasileirão entrar no calendário."""
+    if tem_liga(dados):
+        return ABAS
+    return {**ABAS, "classificacao": [SEM_LIGA]}
+
+
+def dados_da_tela_inicial() -> dict:
+    """JSON da temporada em que o site abre: a mais recente com jogos (mesma regra do app.js)."""
+    temporadas = json.loads((SITE / "dados" / "temporadas.json").read_text(encoding="utf-8"))
+    ano = next((t["temporada"] for t in temporadas if t.get("jogos")), temporadas[0]["temporada"])
+    return json.loads((SITE / "dados" / f"{ano}.json").read_text(encoding="utf-8"))
+
+
 ERROS = re.compile(r"Uncaught|SyntaxError|ReferenceError|TypeError|Failed to load module", re.I)
 
 CANDIDATOS = [
@@ -68,13 +93,14 @@ def main() -> int:
     if not (SITE / "dados" / "temporadas.json").exists():
         print("Sem site/dados: rode antes `python -m coleta.coletar processar`.")
         return 1
+    abas = esperado_por_aba(dados_da_tela_inicial())
     exe = navegador()
     servidor = ThreadingHTTPServer(("127.0.0.1", 0), partial(Silencioso, directory=str(SITE)))
     threading.Thread(target=servidor.serve_forever, daemon=True).start()
     porta = servidor.server_address[1]
     falhas = 0
     with tempfile.TemporaryDirectory() as perfil:
-        for aba, esperado in ABAS.items():
+        for aba, esperado in abas.items():
             cmd = [exe, "--headless=new", "--disable-gpu", "--no-first-run", f"--user-data-dir={perfil}",
                    "--window-size=1300,2400", "--virtual-time-budget=10000", "--enable-logging=stderr", "--v=0",
                    "--dump-dom", f"http://127.0.0.1:{porta}/?aba={aba}"]

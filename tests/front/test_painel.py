@@ -10,6 +10,8 @@ from pathlib import Path
 
 import pytest
 
+from scripts import teste_painel as fumaca
+
 ABAS = {
     "temporada": "#aba-temporada svg",
     "jogos": "#aba-jogos table",
@@ -44,6 +46,8 @@ def _abrir_primeiro_jogo(pg):
 
 @pytest.mark.parametrize("aba,seletor", ABAS.items())
 def test_aba_desenha(pagina, aba, seletor):
+    if aba == "classificacao" and not fumaca.tem_liga(fumaca.dados_da_tela_inicial()):
+        seletor = "#classificacao-corpo .vazio"  # começo do ano: só há estadual, e a aba mostra o aviso
     pg = pagina.abrir(f"?aba={aba}", f"#aba-{aba}")
     assert pg.is_visible(f"#aba-{aba}")
     assert pg.locator(seletor).count() > 0, f"aba {aba} sem {seletor}"
@@ -270,7 +274,7 @@ def test_aviso_de_dados_novos_cabe_no_celular(celular):
 
 def test_simulacao_nao_fica_salva(pagina_escura):
     """Palpites do simulador duram só até recarregar: guardados, voltavam dias depois no lugar da tabela real (11/11)."""
-    pg = pagina_escura.abrir("?aba=classificacao", "#aba-classificacao table")
+    pg = pagina_escura.abrir("?aba=classificacao", "#aba-classificacao")
     pg.evaluate("() => localStorage.setItem('datafla-palpites', '[[1, \"C\"]]')")  # sobra de versão antiga
     if not pg.locator(".lista-palpites button").count():
         pytest.skip("sem jogos restantes no Brasileirão")
