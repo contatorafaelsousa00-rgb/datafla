@@ -80,7 +80,7 @@ execução. A carga inicial de uma temporada inteira (~60 jogos) leva 2 dias no 
 Segundo a API-Football, placar e eventos atualizam a cada 15 segundos durante o jogo, e o guia
 oficial recomenda buscar as estatísticas dos jogadores depois do apito final. Não há prazo publicado
 para as correções. Por isso o workflow coleta cada jogo 2h10 depois do início e, na atualização diária,
-recoleta os jogos das últimas 48 h; cada recoleta grava o que mudou em `data/<ano>/validacao/alteracoes.csv`
+recoleta os jogos das últimas 48 h; cada recoleta grava o que mudou em `data/<ano>/alteracoes.csv`
 (coluna `horas_apos_jogo`). Depois de algumas rodadas, esse arquivo mostra quanto tempo a API leva
 para estabilizar e permite ajustar `JANELA_RECOLETA_HORAS` em `coleta/config.py`.
 
@@ -94,7 +94,7 @@ para estabilizar e permite ajustar `JANELA_RECOLETA_HORAS` em `coleta/config.py`
   - `eventos` — gols, cartões, substituições e VAR com minuto
   - `estatisticas_time` — posse, finalizações, escanteios, xG (quando a API tiver) etc.
 - `data/<ano>/validacao/relatorio.md` — completude por competição e jogos com inconsistências.
-- `data/<ano>/validacao/alteracoes.csv` — o que mudou entre coletas do mesmo jogo.
+- `data/<ano>/alteracoes.csv` — o que mudou entre coletas do mesmo jogo.
 - `site/dados/<ano>.json` e `site/dados/temporadas.json` — o que o painel usa.
 - `site/fotos/` e `site/logos/` — cópias das fotos dos jogadores e dos escudos/símbolos de competição
   (o site não depende dos endereços das fontes; só imagens novas são baixadas).
@@ -137,7 +137,7 @@ O site é estático (`site/`), sem servidor nem banco: o painel lê `site/dados/
    firebase deploy --only hosting
    ```
 3. Publicação automática (`.github/workflows/atualizar.yml`):
-   - disparo a cada 30 min pelo cron-job.org (POST em `/actions/workflows/atualizar.yml/dispatches`
+   - disparo a cada 15 min pelo cron-job.org (POST em `/actions/workflows/atualizar.yml/dispatches`
      com um token fine-grained só com *Actions: read and write* neste repositório; vence em 15/10/2027),
      mais reservas do agendador do GitHub às 00:17 e 07:17 (Brasília);
    - cada execução roda `coletar planejar`, sem gastar cota: coleta só se um jogo acabou (início + 2h10)

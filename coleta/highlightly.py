@@ -550,12 +550,6 @@ def cmd_proximo(api: ClienteHighlightly):
     return 0
 
 
-def _resultado(pro, contra):
-    if pro is None or contra is None:
-        return None
-    return "V" if pro > contra else "E" if pro == contra else "D"
-
-
 def _jogo_resumido(m: dict, ponto_de_vista: int) -> dict | None:
     """Jogo encerrado do ponto de vista de um time (Flamengo nos confrontos, o adversário na forma)."""
     if _status(m) not in config.STATUS_ENCERRADO:

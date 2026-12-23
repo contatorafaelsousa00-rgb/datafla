@@ -2,7 +2,7 @@
 
 Serve para medir, na prática, quanto tempo depois do jogo os dados da API param de mudar:
 cada recoleta (até 48 h depois do jogo) compara com a versão anterior e grava as diferenças
-em data/<temporada>/validacao/alteracoes.csv.
+em data/<temporada>/alteracoes.csv (versionado: o workflow roda numa máquina nova a cada vez).
 """
 
 from __future__ import annotations
@@ -60,7 +60,7 @@ def comparar(antiga: dict, nova: dict, normalizador=None, id_e_data=_id_e_data) 
 def registrar(mudancas: list[dict]) -> None:
     if not mudancas:
         return
-    destino = config.RELATORIO_DIR / "alteracoes.csv"
+    destino = config.PASTA_TEMPORADA / "alteracoes.csv"
     destino.parent.mkdir(parents=True, exist_ok=True)
     novo = not destino.exists()
     with open(destino, "a", newline="", encoding="utf-8-sig") as f:
