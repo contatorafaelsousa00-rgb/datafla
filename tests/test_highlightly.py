@@ -593,3 +593,15 @@ def test_calendario_parcial_nao_apaga_o_salvo(tmp_path, monkeypatch):
     assert hl.planejar(datetime.now(timezone.utc) + timedelta(minutes=15))[0] is False
     hl.cmd_jogos(_API(salvos[:9]))  # um jogo a menos é mudança normal
     assert len(ler_raw(hl.ARQ_JOGOS)["data"]) == 9
+
+
+def test_temporada_so_com_calendario_vai_para_o_site(tmp_path, monkeypatch):
+    """Janeiro, antes da estreia: o calendário já basta para o site mostrar o próximo jogo."""
+    from coleta import coletar
+    from coleta.api import salvar_raw
+    config.aplicar_fonte("highlightly")
+    monkeypatch.setattr(config, "DATA_DIR", tmp_path)
+    raw = config.FONTES["highlightly"]["raw"]
+    salvar_raw(hl.ARQ_JOGOS, {"data": [_jogo(1, "2027-01-11T21:00:00.000Z")]}, tmp_path / "2027" / raw)
+    salvar_raw(hl.ARQ_JOGOS, {"data": []}, tmp_path / "2028" / raw)  # lista ainda vazia: nada a mostrar
+    assert coletar.temporadas_com_dados() == [2027]

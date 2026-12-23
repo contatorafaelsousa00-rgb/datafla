@@ -5,7 +5,7 @@ Valores vêm de variáveis de ambiente ou do arquivo `.env` na raiz do projeto
 """
 
 import os
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -28,7 +28,8 @@ carregar_env(ROOT / ".env")
 
 # Pasta base; cada temporada fica numa subpasta (data/2026/, data/2025/...).
 DATA_DIR = Path(os.environ.get("FLA_DATA_DIR", ROOT / "data"))
-TEMPORADA_ATUAL = datetime.now(timezone.utc).year
+# Ano em Brasília (UTC-3, sem horário de verão): pelo UTC, a temporada virava às 21h de 31/12
+TEMPORADA_ATUAL = datetime.now(timezone(timedelta(hours=-3))).year
 
 BASE_URL = "https://v3.football.api-sports.io"
 API_KEY_ENV = "API_FOOTBALL_KEY"

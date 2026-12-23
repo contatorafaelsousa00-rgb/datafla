@@ -141,10 +141,15 @@ def _normalizar(partidas: list[dict]) -> dict:
 
 
 def temporadas_com_dados() -> list[int]:
-    """Anos com respostas brutas da fonte atual (data/<ano>/<raw>/partida_*.json), do mais antigo ao mais novo."""
+    """Anos com jogos baixados ou, na Highlightly, só com o calendário (em janeiro, antes da estreia: o site já mostra
+    o próximo jogo), do mais antigo ao mais novo."""
     raw = config.FONTES[config.FONTE]["raw"]
     return sorted(int(p.name) for p in config.DATA_DIR.glob("[0-9][0-9][0-9][0-9]")
-                  if any((p / raw).glob("partida_*.json")))
+                  if any((p / raw).glob("partida_*.json")) or _tem_calendario(p / raw))
+
+
+def _tem_calendario(raw_dir=None) -> bool:
+    return _hl() and bool((ler_raw(ARQ_JOGOS, raw_dir) or {}).get("data"))
 
 
 def cmd_processar_todas() -> int:
@@ -164,7 +169,7 @@ def cmd_processar_todas() -> int:
 
 def cmd_processar():
     partidas = carregar_partidas()
-    if not partidas:
+    if not partidas and not _tem_calendario():
         print(f"Nenhum jogo baixado ainda em {config.RAW_DIR} (fonte {config.FONTE}).")
         return 1
     tabelas = _normalizar(partidas)
@@ -336,7 +341,7 @@ def main(argv=None):
                 highlightly.registrar_atualizacao(salvas, api)
                 # Temporada nova sem nenhum jogo ainda (janeiro): a coleta deu certo e não há o que processar. Antes isso
                 # falhava o passo, o raw não ia para o Git e a coleta inteira se repetia a cada 15 min até o 1º jogo.
-                return codigo or (cmd_processar() if carregar_partidas() else 0)
+                return codigo or (cmd_processar() if carregar_partidas() or _tem_calendario() else 0)
             finally:
                 s = highlightly.situacao_coleta()
                 highlightly.resumo_github(

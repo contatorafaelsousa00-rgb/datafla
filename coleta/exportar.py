@@ -145,6 +145,7 @@ def atualizar_indice(destino: Path) -> Path:
             "temporada": dados["meta"]["temporada"],
             "jogos": len(dados["partidas"]),
             "gerado_em": dados["meta"]["gerado_em"],
+            "coletado_em": dados["meta"].get("coletado_em"),
         })
     indice = destino / "temporadas.json"
     indice.write_text(json.dumps(temporadas, ensure_ascii=False, indent=1), encoding="utf-8")
