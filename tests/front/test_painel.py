@@ -204,8 +204,8 @@ def test_virada_de_ano_abre_a_ultima_temporada_com_jogos(pagina_escura):
     """Em janeiro a temporada nova entra no índice ainda sem jogos: o site abre a anterior, não uma tela vazia."""
     pg = pagina_escura.pg
     real = json.loads((Path(__file__).resolve().parents[2] / "site" / "dados" / "temporadas.json").read_text(encoding="utf-8"))
-    ano = real[0]["temporada"]
-    indice = [{"temporada": ano + 1, "jogos": 0, "gerado_em": "2027-01-01T00:00:00+00:00"}] + real
+    ano = next(t["temporada"] for t in real if t["jogos"])
+    indice = [{"temporada": real[0]["temporada"] + 1, "jogos": 0, "gerado_em": "2027-01-01T00:00:00+00:00"}] + real
     pg.route("**/dados/temporadas.json", lambda r: r.fulfill(status=200, content_type="application/json", body=json.dumps(indice)))
     pagina_escura.abrir("?aba=temporada", "#aba-temporada svg")
     assert pg.evaluate("(async () => (await import('/comum.js')).D.bruto.meta.temporada)()") == ano
@@ -214,7 +214,7 @@ def test_virada_de_ano_abre_a_ultima_temporada_com_jogos(pagina_escura):
 def test_cadastros_manuais_aparecem_no_site(pagina_escura):
     """Lesão e transmissão cadastradas no admin (Firestore, manual/cadastros) aparecem no pré-jogo e no banner."""
     pg = pagina_escura.pg
-    dados = json.loads((Path(__file__).resolve().parents[2] / "site" / "dados" / "2026.json").read_text(encoding="utf-8"))
+    dados = fumaca.dados_da_tela_inicial()
     # Transmissão em todos os jogos não encerrados: o cartão pode mostrar um jogo em andamento (até 3 h após o início),
     # não só os "NS" (falhou assim em 30/10, durante Vasco × Flamengo)
     futuros = [c for c in dados["calendario"] if c["status"] not in ("FT", "AET", "PEN", "WO", "CANC", "PST", "ABD")]
@@ -320,14 +320,15 @@ def test_temporada_nova_sem_jogos_e_anunciada(celular):
     """Janeiro, antes da estreia: abre na temporada que acabou e aponta para o calendário da nova."""
     pg = celular.pg
 
+    atual = fumaca.dados_da_tela_inicial()["meta"]["temporada"]
+
     def com_nova(rota):
         resp = rota.fetch()
-        dados = resp.json()
-        rota.fulfill(response=resp, body=json.dumps([{**dados[0], "temporada": dados[0]["temporada"] + 1, "jogos": 0}, *dados]))
+        dados = [t for t in resp.json() if t["temporada"] <= atual]  # em janeiro a nova pode já estar no índice real
+        rota.fulfill(response=resp, body=json.dumps([{**dados[0], "temporada": atual + 1, "jogos": 0}, *dados]))
 
     pg.route("**/dados/temporadas.json", com_nova)
     celular.abrir("?aba=temporada", "#aba-temporada svg")
-    atual = fumaca.dados_da_tela_inicial()["meta"]["temporada"]
     assert f"temporada {atual + 1} já tem jogos marcados" in pg.inner_text("#aviso-temporada")
     assert pg.evaluate("document.documentElement.scrollWidth") <= 390
 
