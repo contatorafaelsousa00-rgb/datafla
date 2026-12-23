@@ -68,6 +68,10 @@ CANDIDATOS = [
 ]
 
 
+class Servidor(ThreadingHTTPServer):
+    request_queue_size = 128  # padrão é 5: a página pede ~20 módulos de uma vez e o excedente podia ser recusado
+
+
 class Silencioso(SimpleHTTPRequestHandler):
     def log_message(self, *args):
         pass
@@ -95,7 +99,7 @@ def main() -> int:
         return 1
     abas = esperado_por_aba(dados_da_tela_inicial())
     exe = navegador()
-    servidor = ThreadingHTTPServer(("127.0.0.1", 0), partial(Silencioso, directory=str(SITE)))
+    servidor = Servidor(("127.0.0.1", 0), partial(Silencioso, directory=str(SITE)))
     threading.Thread(target=servidor.serve_forever, daemon=True).start()
     porta = servidor.server_address[1]
     falhas = 0

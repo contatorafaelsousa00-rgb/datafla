@@ -7,7 +7,6 @@ Pulam sozinhos sem Playwright, sem navegador ou sem os dados gerados (ex.: no 1�
 
 from __future__ import annotations
 
-import socket
 import threading
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
@@ -27,16 +26,17 @@ class _Silencioso(SimpleHTTPRequestHandler):
         super().end_headers()
 
 
+class _Servidor(ThreadingHTTPServer):
+    request_queue_size = 128  # padrão é 5: uma página pede ~20 módulos de uma vez, e o excedente era recusado no Windows
+
+
 @pytest.fixture(scope="session")
 def url_site():
     if not any((SITE / "dados").glob("20*.json")):
         pytest.skip("sem site/dados: rode `python -m coleta.coletar processar`")
-    with socket.socket() as s:
-        s.bind(("127.0.0.1", 0))
-        porta = s.getsockname()[1]
-    servidor = ThreadingHTTPServer(("127.0.0.1", porta), partial(_Silencioso, directory=str(SITE)))
+    servidor = _Servidor(("127.0.0.1", 0), partial(_Silencioso, directory=str(SITE)))
     threading.Thread(target=servidor.serve_forever, daemon=True).start()
-    yield f"http://127.0.0.1:{porta}"
+    yield f"http://127.0.0.1:{servidor.server_address[1]}"
     servidor.shutdown()
 
 

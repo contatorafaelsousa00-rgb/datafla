@@ -25,6 +25,7 @@ class SemCache(SimpleHTTPRequestHandler):
 
 if __name__ == "__main__":
     porta = int(sys.argv[1]) if len(sys.argv) > 1 else 8765
+    ThreadingHTTPServer.request_queue_size = 128  # padrão é 5: a página pede ~20 módulos de uma vez
     servidor = ThreadingHTTPServer(("127.0.0.1", porta), partial(SemCache, directory=str(SITE)))
     print(f"Painel em http://localhost:{porta}  (Ctrl+C para parar)")
     servidor.serve_forever()
