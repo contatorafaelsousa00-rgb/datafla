@@ -1,6 +1,6 @@
 // Aba Jogos: lista e relatório de cada jogo.
 import { barrasEspelhadas, campinho, conteudoDica, dica, linhaTempo, mapaGol, serie } from "./graficos.js";
-import { $, bola, confronto, D, data, dataLonga, escudo, escudoImg, estado, h, logoFla, mandanteVisitante, NOME_RES, notaTag, num, ORDEM_POS, pct, preencher, resultado, tagComp, vazio, textoConfronto } from "./comum.js";
+import { $, bola, confronto, D, data, dataLonga, escudoImg, estado, h, logoFla, mandanteVisitante, NOME_RES, notaTag, num, ORDEM_POS, pct, preencher, resultado, tagComp, vazio, textoConfronto } from "./comum.js";
 import { transmissaoDe } from "./manual.js";
 import { abrirJogadorNaPartida } from "./jogadores.js";
 import { render } from "./app.js";

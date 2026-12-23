@@ -103,7 +103,6 @@ main { max-width: 1240px; margin: 0 auto; padding: 20px 16px; }
 /* ---------- filtros ---------- */
 .grupo-filtro { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
 .rotulo-filtro { font-size: 11px; font-weight: 600; color: var(--mudo); text-transform: uppercase; letter-spacing: .08em; }
-.chips { display: flex; flex-wrap: wrap; gap: 6px; }
 .chip { display: inline-flex; align-items: center; gap: 7px; padding: 5px 11px; border-radius: 999px;
   border: 1px solid var(--borda-forte); background: var(--superficie-2); color: var(--texto); font-size: 13px; cursor: pointer;
   transition: border-color .15s, color .15s, background .15s; }
@@ -512,12 +511,8 @@ body.sem-filtros .filtros { display: none; }
 .admin-tabela td { vertical-align: top; }
 .admin-tabela .sutil { font-size: 11.5px; }
 .linha-erro td { color: var(--marca); }
-.admin-topo { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; }
-.admin-topo h2, .admin-aviso h2 { font: 600 22px var(--fonte-titulo); }
+.admin-aviso h2 { font: 600 22px var(--fonte-titulo); }
 .admin-aviso { display: grid; gap: 12px; padding: 12px 0; }
-.admin-secao { display: grid; gap: 12px; }
-.admin-titulo { display: flex; align-items: center; gap: 10px; font: 600 13px var(--fonte-titulo); text-transform: uppercase;
-  letter-spacing: .08em; color: var(--mudo); border-top: 1px solid var(--borda); padding-top: 16px; }
 .botao-secundario { border: 1px solid var(--borda-forte); border-radius: 10px; padding: 9px 16px; background: none; color: var(--texto);
   font: 600 13px var(--fonte-titulo); cursor: pointer; }
 .botao-secundario:hover { border-color: var(--texto-2); }
@@ -547,7 +542,6 @@ body.sem-filtros .filtros { display: none; }
 .campo-jogador.fla .campo-numero { fill: #fff; }
 .campo-nome { font: 500 10.5px var(--fonte); fill: var(--texto-2); pointer-events: none; }
 .tabela tr.destaque-fla td { background: color-mix(in srgb, var(--marca) 14%, transparent); font-weight: 600; }
-.tabela tr.destaque-adv td { background: color-mix(in srgb, var(--serie-2) 14%, transparent); }
 
 /* classificação e simulador */
 #classificacao-corpo { display: grid; gap: 16px; }

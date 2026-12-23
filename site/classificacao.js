@@ -44,6 +44,8 @@ function forcas(times, encerrados) {
   const media = { casa: 0, fora: 0 }, n = encerrados.length || 1;
   for (const m of encerrados) { media.casa += m.gols_casa; media.fora += m.gols_fora; }
   media.casa /= n; media.fora /= n;
+  // Começo do campeonato: sem jogos a média é 0 e as chances viravam "NaN"; usa a média histórica do Brasileirão
+  if (encerrados.length < 10) Object.assign(media, { casa: 1.4, fora: 1.0 });
   const f = new Map([...times.keys()].map((id) => [id, { gpc: 0, gsc: 0, jc: 0, gpf: 0, gsf: 0, jf: 0 }]));
   for (const m of encerrados) {
     const c = f.get(m.casa_id), v = f.get(m.fora_id);
@@ -59,16 +61,16 @@ function forcas(times, encerrados) {
   return { f, media };
 }
 
-function simular(times, encerrados, restantes) {
-  const { f, media } = forcas(times, encerrados);
+function simular({ times, atual, f, media }, restantes) {
   const ids = [...times.keys()], n = ids.length;
-  const base = new Map(tabela(times, encerrados).map((l) => [l.id, l]));
+  const base = new Map(atual.map((l) => [l.id, l]));
   const conta = new Map(ids.map((id) => [id, { titulo: 0, g4: 0, g6: 0, z4: 0, soma: 0 }]));
   const r = rng(2026);
   const jogos = restantes.map((m) => ({ m, palpite: palpites.get(m.id_partida),
     lc: media.casa * f.get(m.casa_id).ataqueCasa * f.get(m.fora_id).defesaFora,
     lf: media.fora * f.get(m.fora_id).ataqueFora * f.get(m.casa_id).defesaCasa }));
-  for (let s = 0; s < SIMULACOES; s++) {
+  const vezes = jogos.some((j) => !j.palpite) ? SIMULACOES : 1; // campeonato decidido: o resultado é um só
+  for (let s = 0; s < vezes; s++) {
     const t = new Map(ids.map((id) => { const b = base.get(id); return [id, { id, nome: b.nome, pontos: b.pontos, v: b.v, gp: b.gp, gc: b.gc }]; }));
     for (const { m, palpite, lc, lf } of jogos) {
       let gc, gf;
@@ -84,7 +86,7 @@ function simular(times, encerrados, restantes) {
       for (const [k, , regra] of ZONAS) if (regra(pos, n)) c[k]++;
     });
   }
-  for (const c of conta.values()) { for (const [k] of ZONAS) c[k] /= SIMULACOES; c.media = c.soma / SIMULACOES; }
+  for (const c of conta.values()) { for (const [k] of ZONAS) c[k] /= vezes; c.media = c.soma / vezes; }
   return conta;
 }
 
@@ -156,27 +158,19 @@ export function renderClassificacao() {
 }
 
 function renderBrasileirao() {
-  const liga = D.bruto.liga ?? [];
-  if (!liga.length) {
+  const modelo = modeloLiga();
+  if (!modelo) {
     preencher($("classificacao-corpo"), vazio("A tabela do Brasileirão chega na próxima coleta."));
     return;
   }
-  const times = new Map();
-  for (const m of liga) {
-    times.set(m.casa_id, { id: m.casa_id, nome: m.casa, logo: m.casa_logo });
-    times.set(m.fora_id, { id: m.fora_id, nome: m.fora, logo: m.fora_logo });
-  }
-  const encerrados = liga.filter((m) => m.gols_casa != null);
-  const restantes = liga.filter((m) => m.gols_casa == null && m.status !== "CANC")
-    .sort((a, b) => (parseInt(a.rodada?.replace(/\D/g, "")) || 99) - (parseInt(b.rodada?.replace(/\D/g, "")) || 99) || a.data_utc.localeCompare(b.data_utc));
+  const { times, encerrados, atual, idFla } = modelo;
+  const restantes = modelo.restantes.sort((a, b) => (parseInt(a.rodada?.replace(/\D/g, "")) || 99) - (parseInt(b.rodada?.replace(/\D/g, "")) || 99) || a.data_utc.localeCompare(b.data_utc));
   for (const id of [...palpites.keys()]) if (!restantes.some((m) => m.id_partida === id)) palpites.delete(id); // jogo já aconteceu
 
-  const atual = tabela(times, encerrados);
   const posAtual = new Map(atual.map((l, i) => [l.id, i + 1]));
   const escolhidos = restantes.filter((m) => palpites.has(m.id_partida)).map((m) => [m, palpites.get(m.id_partida)]);
   const comPalpites = escolhidos.length ? tabela(times, encerrados, escolhidos) : atual;
-  const chances = simular(times, encerrados, restantes);
-  const idFla = liga.find((m) => m.casa === "Flamengo")?.casa_id ?? liga.find((m) => m.fora === "Flamengo")?.fora_id;
+  const chances = simular(modelo, restantes);
   const posFla = comPalpites.findIndex((l) => l.id === idFla) + 1;
   const lFla = comPalpites[posFla - 1], segundo = comPalpites[posFla === 1 ? 1 : 0];
   const cFla = chances.get(idFla);

@@ -177,3 +177,19 @@ def test_lesao_vale_ate_a_volta_no_horario_de_brasilia(regras):
     }"""
     assert "Machucado" in regras.evaluate(lesionados, "2026-08-29")
     assert "Machucado" not in regras.evaluate(lesionados, "2026-08-28")
+
+
+def test_chances_no_comeco_do_campeonato(regras):
+    """Nenhum jogo disputado: sem média de gols, as chances saíam NaN."""
+    r = regras.evaluate("""async () => {
+      const { D } = await import('/comum.js');
+      const { modeloLiga, probabilidades, renderClassificacao } = await import('/classificacao.js');
+      const jogo = (id, casa, fora) => ({ id_partida: id, casa_id: casa, fora_id: fora, casa: 'T' + casa, fora: 'T' + fora,
+        gols_casa: null, gols_fora: null, status: 'NS', rodada: 'Rodada 1', data_utc: '2027-04-01T20:00:00+00:00', competicao: 'Brasileirão' });
+      D.bruto.liga = [jogo(1, 1, 2), jogo(2, 3, 4), jogo(3, 2, 1), jogo(4, 4, 3)];
+      const p = probabilidades(modeloLiga(), D.bruto.liga[0]);
+      renderClassificacao();
+      return { soma: p.casa + p.empate + p.fora, casa: p.casa, fora: p.fora, texto: document.getElementById('classificacao-corpo').textContent };
+    }""")
+    assert abs(r["soma"] - 1) < 1e-9 and r["casa"] > r["fora"]
+    assert "NaN" not in r["texto"] and "T4" in r["texto"]

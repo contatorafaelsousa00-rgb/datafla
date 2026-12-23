@@ -76,9 +76,9 @@ export function renderComparar() {
   const ea = ja.reduce((s, j) => s + j.pontos, 0), eb = jb.reduce((s, j) => s + j.pontos, 0);
   const la = modelo.atual.find((l) => l.id === a), lb = modelo.atual.find((l) => l.id === b);
   const fa = la.pontos + ea, fb = lb.pontos + eb;
-  const resumo = `Nos jogos que faltam, o modelo espera ${num(ea, 1)} pontos para o ${la.nome} e ${num(eb, 1)} para o ${lb.nome}: `
-    + (Math.abs(ea - eb) < 0.5 ? "calendários equivalentes. " : `calendário mais fácil para o ${ea > eb ? la.nome : lb.nome} (+${num(Math.abs(ea - eb), 1)}). `)
-    + `Projeção: ${la.nome} ~${num(fa, 0)} × ~${num(fb, 0)} ${lb.nome}.`;
+  const espera = `Nos jogos que faltam, o modelo espera ${num(ea, 1)} pontos para o ${la.nome} e ${num(eb, 1)} para o ${lb.nome}: `;
+  const veredito = Math.abs(ea - eb) < 0.5 ? "calendários equivalentes. " : `calendário mais fácil para o ${ea > eb ? la.nome : lb.nome} (+${num(Math.abs(ea - eb), 1)}). `;
+  const resumo = espera + veredito + `Projeção: ${la.nome} ~${num(fa, 0)} × ~${num(fb, 0)} ${lb.nome}.`;
   const botao = (modo, rotulo, classe) => h("button", { type: "button", class: classe, onclick: async (e) => {
     const el = e.currentTarget, antes = el.textContent;
     el.disabled = true; el.textContent = "Gerando…";
@@ -93,8 +93,7 @@ export function renderComparar() {
       avisoLiga(),
       h("div", { class: "acoes comparar-seletores" }, seletor("compararA"), h("span", { class: "sutil" }, "×"), seletor("compararB")),
       a !== b ? h("p", { class: "comparar-resumo" },
-        `Nos jogos que faltam, o modelo espera ${num(ea, 1)} pontos para o ${la.nome} e ${num(eb, 1)} para o ${lb.nome}: `,
-        h("b", {}, Math.abs(ea - eb) < 0.5 ? "calendários equivalentes. " : `calendário mais fácil para o ${ea > eb ? la.nome : lb.nome} (+${num(Math.abs(ea - eb), 1)}). `),
+        espera, h("b", {}, veredito),
         `Somando à pontuação atual, a projeção é ${la.nome} ~${num(fa, 0)} × ~${num(fb, 0)} ${lb.nome}.`) : null,
       a !== b ? h("div", { class: "acoes comparar-exportar" }, h("span", { class: "sutil" }, "Exportar imagem:"),
         botao("simplificada", "Simplificada", "botao-primario"), botao("detalhada", "Detalhada", "botao-secundario")) : null),
