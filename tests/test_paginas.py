@@ -35,3 +35,11 @@ def test_gerar_escreve_paginas_sitemap_e_robots(tmp_path):
     assert "aba=jogos&jogo=7" in html
     assert "https://datafla.web.app/jogo/7" in (tmp_path / "sitemap.xml").read_text(encoding="utf-8")
     assert "Sitemap:" in (tmp_path / "robots.txt").read_text(encoding="utf-8")
+
+
+def test_jogo_em_andamento_nao_publica_o_placar_parcial(tmp_path):
+    jogo = {"id_partida": 8, "data_utc": "2026-10-26T23:00:00+00:00", "status": "1H", "mando": "Casa",
+            "adversario": "Atletico-MG", "gols_pro": 1, "gols_contra": 0, "competicao": "Brasileirão"}
+    paginas.gerar({"calendario": [jogo, {**jogo, "id_partida": 9, "status": "WO"}]}, 2026, tmp_path)
+    assert not (tmp_path / "jogo" / "8.html").exists()
+    assert "Flamengo 1 × 0 Atletico-MG" in (tmp_path / "jogo" / "9.html").read_text(encoding="utf-8")

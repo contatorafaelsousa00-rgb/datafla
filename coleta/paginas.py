@@ -13,7 +13,10 @@ from datetime import datetime, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
+from . import config
+
 URL = "https://datafla.web.app"
+ENCERRADOS = config.STATUS_ENCERRADO | {"WO"}  # WO: correção manual (correcoes.json)
 BR = ZoneInfo("America/Sao_Paulo")
 DIAS = ["segunda", "terça", "quarta", "quinta", "sexta", "sábado", "domingo"]
 
@@ -116,6 +119,8 @@ def gerar(conteudo: dict, temporada: int, pasta_site: Path) -> int:
     jogos = conteudo.get("calendario") or conteudo.get("partidas", [])
     for c in jogos:
         p = {**c, **proximo.get(c["id_partida"], {}), **detalhe.get(c["id_partida"], {})}
+        if p.get("status") not in ENCERRADOS:  # em andamento: o placar parcial não vai para a prévia como resultado
+            p["gols_pro"] = p["gols_contra"] = None
         if p.get("gols_pro") is None and p.get("status") not in (None, "NS", "TBD", "PST"):
             continue  # cancelado/em andamento sem placar: sem página
         titulo, descricao = resumo_jogo(p, xg.get(p["id_partida"], {}), gols.get(p["id_partida"], []))
