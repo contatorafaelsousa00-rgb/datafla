@@ -571,3 +571,25 @@ def test_jogo_que_nunca_chega_e_tentado_cada_vez_menos(tmp_path, monkeypatch):
     na_1a_hora = [t for t in tentativas if t < datetime(2026, 10, 15, 23, 10, tzinfo=timezone.utc)]
     assert len(na_1a_hora) == 4, "logo depois do apito, toda execução tenta"
     assert len(tentativas) <= 18, f"{len(tentativas)} coletas por um jogo só"
+
+
+def test_calendario_parcial_nao_apaga_o_salvo(tmp_path, monkeypatch):
+    from coleta.api import ler_raw
+    salvos = [_jogo(i, f"2026-10-{i:02d}T20:00:00.000Z") for i in range(1, 11)]
+    _cenario(tmp_path, monkeypatch, salvos)
+
+    class _API:
+        def __init__(self, jogos):
+            self.jogos = jogos
+
+        def get(self, caminho, **k):
+            return {"data": self.jogos if "homeTeamId" in k else [], "pagination": {"totalCount": len(self.jogos)}}
+
+    hl.cmd_jogos(_API([_jogo(3, "2026-10-03T20:00:00.000Z", "Finished")]))
+    lista = ler_raw(hl.ARQ_JOGOS)
+    assert len(lista["data"]) == 10 and lista["data"][2]["state"]["description"] == "Finished", "o que veio atualiza"
+    assert lista["_coletado_em"].startswith("2026-10-15"), "o painel não diz que está atualizado"
+    # tentativa contada: não repete a cada 15 min
+    assert hl.planejar(datetime.now(timezone.utc) + timedelta(minutes=15))[0] is False
+    hl.cmd_jogos(_API(salvos[:9]))  # um jogo a menos é mudança normal
+    assert len(ler_raw(hl.ARQ_JOGOS)["data"]) == 9

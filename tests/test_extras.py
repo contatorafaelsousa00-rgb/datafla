@@ -208,3 +208,28 @@ def test_erro_sem_dado_anterior_so_grava_vazio_se_for_definitivo(tmp_path, monke
     assert ler_raw("escalacao_1") is None
     extras.cmd_extras(_APIComErro(404))                   # não existe: guarda vazio para não insistir
     assert ler_raw("escalacao_1")["data"] is None
+
+
+class _APIFixa:
+    restantes_hoje, chamadas = 90, 0
+
+    def __init__(self, resposta):
+        self.resposta = resposta
+
+    def get(self, caminho, **k):
+        return self.resposta
+
+
+def test_resposta_vazia_ou_parcial_nao_substitui_o_que_havia(tmp_path, monkeypatch):
+    _ambiente(tmp_path, monkeypatch)
+    velho = "2026-01-01T00:00:00+00:00"
+    monkeypatch.setattr(extras, "tarefas", lambda jogos: [("liga_1", "matches", {}), ("tabela_1", "standings", {})])
+    extras.salvar_raw("jogos", {"data": []})
+    extras.salvar_raw("liga_1", {"data": [_jogo(i, "Finished") for i in range(10)], "_coletado_em": velho})
+    extras.salvar_raw("tabela_1", {"data": {"groups": [1]}, "_coletado_em": velho})
+    # diz que há 10 e manda página vazia; e grupos vazios na tabela
+    extras.cmd_extras(_APIFixa({"data": [], "groups": [], "pagination": {}}))
+    for nome in ("liga_1", "tabela_1"):
+        salvo = extras.ler_raw(nome)
+        assert salvo["_coletado_em"] == velho and "_tentado_em" in salvo, nome
+    assert len(extras.ler_raw("liga_1")["data"]) == 10 and extras.ler_raw("tabela_1")["data"] == {"groups": [1]}

@@ -22,7 +22,7 @@ from datetime import datetime, timedelta, timezone
 import requests
 
 from . import config
-from .api import ErroAPI, ler_raw, salvar_raw
+from .api import ErroAPI, encolheu, ler_raw, salvar_raw
 
 BASE_URL = "https://soccer.highlightly.net"
 KEY_ENV = "HIGHLIGHTLY_KEY"
@@ -165,8 +165,18 @@ def cmd_jogos(api: ClienteHighlightly):
         total = corpo.get("pagination", {}).get("totalCount", 0)
         if total > 100:
             print(f"ATENÇÃO: {total} jogos em {campo}; só os 100 primeiros foram lidos.")
+    agora = datetime.now(timezone.utc).isoformat()
+    anterior = ler_raw(ARQ_JOGOS) or {}
+    if encolheu(list(jogos), anterior.get("data") or []):
+        # Fica o calendário salvo, com o que veio por cima. `_coletado_em` não muda (o painel mostra a hora da última
+        # lista boa) e `_tentado_em` faz a próxima tentativa esperar o intervalo normal.
+        print(f"ATENÇÃO: a fonte devolveu {len(jogos)} jogos e havia {len(anterior['data'])}; mantém os salvos.")
+        jogos = {**{j["id"]: j for j in anterior["data"]}, **jogos}
+        marca = {"_coletado_em": anterior.get("_coletado_em", agora), "_tentado_em": agora}
+    else:
+        marca = {"_coletado_em": agora}
     lista = sorted(jogos.values(), key=lambda j: j["date"])
-    salvar_raw(ARQ_JOGOS, {"data": lista, "_coletado_em": datetime.now(timezone.utc).isoformat()})
+    salvar_raw(ARQ_JOGOS, {"data": lista, **marca})
     encerrados = sum(_status(j) in config.STATUS_ENCERRADO for j in lista)
     print(f"{len(lista)} jogos na temporada, {encerrados} encerrados.")
     return 0
@@ -217,7 +227,8 @@ def planejar(agora: datetime | None = None) -> tuple[bool, str]:
     lista = ler_raw(ARQ_JOGOS)
     if lista is None or "_coletado_em" not in lista:
         return True, "não há lista de jogos salva (ou é de uma versão antiga)"
-    idade = agora - datetime.fromisoformat(lista["_coletado_em"])
+    from .extras import HORAS_LIGA_RODADA, jogos_sem_resultado, ultima_tentativa
+    idade = agora - ultima_tentativa(lista)
     for jogo in lista["data"]:
         if _status(jogo) in {"ABD", "PST", "CANC"}:
             continue
@@ -231,7 +242,6 @@ def planejar(agora: datetime | None = None) -> tuple[bool, str]:
     if prox and agora < _data(prox) <= agora + timedelta(hours=24) and _vencido(f"proximo_{prox['id']}", _horas_proximo(prox, agora), agora):
         rival = prox["awayTeam"]["name"] if prox["homeTeam"]["id"] == config.TEAM_ID else prox["homeTeam"]["name"]
         return True, f"jogo contra {rival} em menos de 24 h: renova previsão, árbitro e clima"
-    from .extras import HORAS_LIGA_RODADA, jogos_sem_resultado, ultima_tentativa
     for arq in sorted(config.RAW_DIR.glob("liga_*.json")):
         n = jogos_sem_resultado(arq.stem, agora)
         salvo = ler_raw(arq.stem) or {}

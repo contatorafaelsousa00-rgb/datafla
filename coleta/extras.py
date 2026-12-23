@@ -22,7 +22,7 @@ from collections import defaultdict
 from datetime import datetime, timedelta, timezone
 
 from . import config
-from .api import ler_raw, salvar_raw
+from .api import encolheu, ler_raw, salvar_raw
 from .highlightly import ARQ_JOGOS, DURACAO_ESPERADA, ClienteHighlightly, ErroAPI, POSICOES, _data, _reserva, _status, numero
 
 MAX_ESCALACOES = int(os.environ.get("FLA_MAX_ESCALACOES", "25"))  # por coleta (carga inicial em partes)
@@ -180,10 +180,9 @@ def cmd_extras(api: ClienteHighlightly) -> int:
             adiados += 1
             continue
         try:
-            if nome.startswith(("liga_", "copa_")):
-                _salvar(nome, _todas_as_paginas(api, caminho, params))
-            else:
-                _salvar(nome, api.get(caminho, **params))
+            novo = _todas_as_paginas(api, caminho, params) if nome.startswith(("liga_", "copa_")) else api.get(caminho, **params)
+            _recusar_vazio(novo, (ler_raw(nome) or {}).get("data"))
+            _salvar(nome, novo)
         except ErroAPI as e:
             print(f"  {nome}: {e}")
             anterior = ler_raw(nome)
@@ -203,6 +202,15 @@ def cmd_extras(api: ClienteHighlightly) -> int:
     return 0
 
 
+def _recusar_vazio(novo, antes) -> None:
+    """Resposta 200 sem conteúdo (ou lista bem menor) não substitui a que já estava salva: vira erro passageiro."""
+    vazio = lambda d: not d or (isinstance(d, dict) and not any(d.values()))
+    if vazio(antes):
+        return
+    if vazio(novo) or (isinstance(novo, list) and isinstance(antes, list) and encolheu(novo, antes)):
+        raise ErroAPI("a fonte devolveu menos do que já havia; mantém o salvo")
+
+
 def _todas_as_paginas(api: ClienteHighlightly, caminho: str, params: dict) -> list:
     jogos, offset = [], 0
     while True:
@@ -210,8 +218,10 @@ def _todas_as_paginas(api: ClienteHighlightly, caminho: str, params: dict) -> li
         jogos += corpo.get("data") or []
         total = (corpo.get("pagination") or {}).get("totalCount", 0)
         offset += POR_PAGINA
-        if offset >= total or not corpo.get("data"):
+        if offset >= total:
             return jogos
+        if not corpo.get("data"):  # página vazia no meio: lista incompleta
+            raise ErroAPI(f"{caminho} {params}: só {len(jogos)} de {total} jogos")
 
 
 # ---------- normalização ----------

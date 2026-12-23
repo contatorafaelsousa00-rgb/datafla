@@ -59,6 +59,9 @@ def cmd_fotos(forcar: bool = False) -> int:
         print(f"Fotos: não foi possível baixar o elenco ({e}); mantém as fotos já salvas.")
         return 0
     jogadores = [j for bloco in corpo.get("response", []) for j in bloco.get("players", [])]
+    if not jogadores and salvo:
+        print("Fotos: a fonte devolveu o elenco vazio; mantém as fotos já salvas.")
+        return 0
     salvar_raw(ARQ, {"jogadores": jogadores, "_coletado_em": datetime.now(timezone.utc).isoformat()})
     print(f"Fotos: elenco com {len(jogadores)} jogadores salvo.")
     return 0

@@ -67,6 +67,11 @@ def salvar_raw(nome: str, conteudo: dict, raw_dir: Path | None = None) -> Path:
     return caminho
 
 
+def encolheu(novo: list, antes: list) -> bool:
+    """Lista que veio vazia ou bem menor que a salva: resposta parcial da fonte, não uma mudança de verdade."""
+    return bool(antes) and len(novo) < 0.7 * len(antes)
+
+
 def ler_raw(nome: str, raw_dir: Path | None = None) -> dict | None:
     caminho = (raw_dir or config.RAW_DIR) / f"{nome}.json"
     if not caminho.exists():
