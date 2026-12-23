@@ -1,9 +1,9 @@
 # Coleta da temporada atual e publicação do site no Firebase Hosting.
 #
 # Quando roda:
-#   - a cada 30 min, disparado de fora (cron-job.org → API do GitHub, "workflow_dispatch"), no horário exato;
+#   - a cada 15 min, disparado de fora (cron-job.org → API do GitHub, "workflow_dispatch"), no horário exato;
 #   - 00:17 e 07:17 (Brasília) pelo agendador do GitHub, como reserva (ele costuma atrasar);
-#   - em push no painel ou na coleta (site/, coleta/, firebase.json): gera os dados e publica, sem usar a API.
+#   - em push no painel ou na coleta (site/, coleta/, scripts/, tests/, firebase.json): gera os dados e publica, sem usar a API.
 # Só as respostas brutas da Highlightly, as fotos e os logos ficam no Git; o JSON do site e os CSVs são
 # gerados a cada publicação por `coletar processar` (não gasta cota), para o repositório não inchar.
 # Cada execução agendada primeiro decide se há algo para coletar (`coletar planejar`: jogo que acabou há pouco, ou
@@ -32,7 +32,7 @@ on:
         default: false
   push:
     branches: [main]
-    paths: ["site/**", "coleta/**", "firebase.json", ".github/workflows/atualizar.yml"]
+    paths: ["site/**", "coleta/**", "scripts/**", "tests/**", "requirements.txt", "firebase.json", ".github/workflows/atualizar.yml"]
 
 permissions:
   contents: write
@@ -49,17 +49,19 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     env:
-      HIGHLIGHTLY_KEY: ${{ secrets.HIGHLIGHTLY_KEY }}
-      API_FOOTBALL_KEY: ${{ secrets.API_FOOTBALL_KEY }}
+      # As chaves das fontes só entram nos passos que chamam as APIs (não ficam à vista do pip nem das actions)
+      TEM_HIGHLIGHTLY: ${{ secrets.HIGHLIGHTLY_KEY != '' }}
       TEM_FIREBASE: ${{ secrets.FIREBASE_SERVICE_ACCOUNT != '' }}
     steps:
-      - uses: actions/checkout@v4
+      # Actions fixas pelo commit (a tag pode ser movida para outro código); a do deploy recebe a conta de serviço
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4.4.0
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065  # v5.6.0
         with:
           python-version: "3.12"
 
-      - uses: actions/setup-node@v4  # Node fixo para o firebase-tools do deploy (não depender do que vem na imagem)
+      # Node fixo para o firebase-tools do deploy (não depender do que vem na imagem)
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020  # v4.4.0
         with:
           node-version: "22"
 
@@ -68,8 +70,10 @@ jobs:
 
       - name: Decidir se coleta
         id: plano
-        if: github.event_name != 'push' && env.HIGHLIGHTLY_KEY != ''
-        run: python -m coleta.coletar planejar ${{ inputs.forcar && '--forcar' || '' }}
+        if: github.event_name != 'push' && env.TEM_HIGHLIGHTLY == 'true'
+        env:
+          HIGHLIGHTLY_KEY: ${{ secrets.HIGHLIGHTLY_KEY }}
+        run: python -m coleta.coletar planejar --fonte highlightly ${{ inputs.forcar && '--forcar' || '' }}
 
       # Nas execuções reservas: o que não falha no workflow e por isso não abre o aviso de falha (cron-job.org parado,
       # jogo que nunca chega). Issue própria, porque a de falha fecha em qualquer publicação que dê certo.
@@ -81,7 +85,7 @@ jobs:
           GH_REPO: ${{ github.repository }}
         run: |
           ultimo=$(gh run list --workflow atualizar.yml --event workflow_dispatch --limit 1 --json createdAt --jq '.[0].createdAt')
-          saida=$(python -m coleta.coletar conferir --ultimo-disparo "$ultimo")
+          saida=$(python -m coleta.coletar conferir --fonte highlightly --ultimo-disparo "$ultimo")
           echo "$saida"
           problemas=$(echo "$saida" | grep '^Coleta: ')
           aberta=$(gh issue list --label coleta-parada --state open --json number --jq '.[0].number')
@@ -125,6 +129,8 @@ jobs:
       - name: Coletar e processar
         if: steps.plano.outputs.coletar == 'true'
         env:
+          HIGHLIGHTLY_KEY: ${{ secrets.HIGHLIGHTLY_KEY }}
+          API_FOOTBALL_KEY: ${{ secrets.API_FOOTBALL_KEY }}
           FLA_MOTIVO: ${{ steps.plano.outputs.motivo }}
         run: python -m coleta.coletar tudo --fonte highlightly
 
@@ -145,6 +151,8 @@ jobs:
           # As respostas da Highlightly ficam no Git: a próxima execução não baixa de novo os jogos
           # já coletados (100 requisições por dia, 2 por jogo) e o site nunca sai com dados parciais.
           git add data/*/raw-highlightly data/*/atualizacoes.json site/fotos site/logos
+          # o que mudou nas recoletas (só existe depois da primeira mudança)
+          for f in data/*/alteracoes.csv; do if [ -e "$f" ]; then git add "$f"; fi; done
           git diff --cached --quiet || git commit -m "Atualiza dados ($(date -u +%Y-%m-%d\ %H:%M) UTC)"
           git pull --rebase --autostash
           git push
@@ -185,7 +193,7 @@ jobs:
 
       - name: Publicar no Firebase
         if: env.TEM_FIREBASE == 'true' && steps.libera.outputs.ok == 'true'
-        uses: FirebaseExtended/action-hosting-deploy@v0
+        uses: FirebaseExtended/action-hosting-deploy@29553fc0f0df023a63adbadd02d89f8e4011932a  # v0.12.0
         with:
           repoToken: ${{ secrets.GITHUB_TOKEN }}
           firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
