@@ -46,8 +46,11 @@ function renderFicha(js) {
       return ordemFicha.desc ? -r : r;
     }
     const x = valor(a, ordemFicha.campo), y = valor(b, ordemFicha.campo);
-    const r = x == null ? 1 : y == null ? -1 : typeof x === "string" ? x.localeCompare(y) : x - y; return ordemFicha.desc ? -r : r; };
-  const cab = h("thead", {}, h("tr", {}, COLS.map(([c, t], i) => h("th", { class: (i >= 3 && !["nacionalidade", "pe"].includes(c) ? "num " : "") + "ordenavel",
+    if (x == null || y == null) return (x == null) - (y == null); // sem o dado: no fim, nas duas direções
+    const r = typeof x === "string" ? x.localeCompare(y) : x - y;
+    return ordemFicha.desc ? -r : r;
+  };
+  const cabecalho = () => h("thead", {}, h("tr", {}, COLS.map(([c, t], i) => h("th", { class: (i >= 3 && !["nacionalidade", "pe"].includes(c) ? "num " : "") + "ordenavel",
     "aria-sort": ordemFicha.campo === c ? (ordemFicha.desc ? "descending" : "ascending") : null,
     onclick: () => { ordemFicha = { campo: c, desc: ordemFicha.campo === c ? !ordemFicha.desc : c !== "posicao_detalhada" }; renderFicha(js); } }, t))));
   const celula = (l) => {
@@ -77,13 +80,10 @@ function renderFicha(js) {
       if (!doGrupo.length) return null;
       return h("article", { class: "cartao" }, h("h2", {}, g ?? "Sem posição na fonte",
           h("span", { class: "sutil" }, ` · ${doGrupo.length} ${doGrupo.length === 1 ? "jogador" : "jogadores"} · ${euros(doGrupo.reduce((s, l) => s + (l.valor_mercado ?? 0), 0))}`)),
-        h("div", { class: "tabela-rolagem" }, h("table", { class: "tabela tabela-ficha" }, colunas(), cab.cloneNode(true), h("tbody", {}, doGrupo.map(celula)))));
+        h("div", { class: "tabela-rolagem" }, h("table", { class: "tabela tabela-ficha" }, colunas(), cabecalho(), h("tbody", {}, doGrupo.map(celula)))));
     }),
-    h("p", { class: "sutil" }, "Valor: valor de mercado (seta = subiu ou caiu na última avaliação). Chegada: data em que chegou ao clube. Jogos e minutos: temporada 2026, com os filtros atuais. Fonte da ficha: perfil dos jogadores na Highlightly (dados do Transfermarkt), atualizado uma vez por semana. "
+    h("p", { class: "sutil" }, "Valor: valor de mercado (seta = subiu ou caiu na última avaliação). Chegada: data em que chegou ao clube. Jogos e minutos: temporada " + D.bruto.meta.temporada + ", com os filtros atuais. Fonte da ficha: perfil dos jogadores na Highlightly (dados do Transfermarkt), atualizado uma vez por semana. "
       + "Contrato em vermelho: vence em até 6 meses. Ordem: por posição e, na mesma posição, por minutos; clique no cabeçalho para ordenar por outra coluna e num jogador para ver o perfil."));
-  // o clone do cabeçalho perde os cliques: religa em cada tabela
-  caixa.querySelectorAll(".tabela-ficha thead th").forEach((th, i) => th.addEventListener("click", () => {
-    const c = COLS[i][0]; ordemFicha = { campo: c, desc: ordemFicha.campo === c ? !ordemFicha.desc : c !== "posicao_detalhada" }; renderFicha(js); }));
 }
 
 export function renderElenco(js) {

@@ -330,3 +330,16 @@ def test_temporada_nova_sem_jogos_e_anunciada(celular):
     atual = fumaca.dados_da_tela_inicial()["meta"]["temporada"]
     assert f"temporada {atual + 1} já tem jogos marcados" in pg.inner_text("#aviso-temporada")
     assert pg.evaluate("document.documentElement.scrollWidth") <= 390
+
+
+def test_ficha_do_elenco_ordena_por_qualquer_tabela(pagina_escura):
+    """Há uma tabela por posição, com a mesma ordem: clicar no cabeçalho de qualquer uma ordena todas."""
+    pg = pagina_escura.abrir("?aba=elenco&sub=ficha", "#elenco-ficha")
+    n = pg.locator(".tabela-ficha").count()
+    if n < 2:
+        pytest.skip("sem ficha do elenco")
+    for i in range(n):
+        antes = pg.locator(".tabela-ficha").nth(i).locator("th", has_text="Altura").get_attribute("aria-sort")
+        pg.locator(".tabela-ficha").nth(i).locator("th", has_text="Altura").click()
+        depois = pg.locator(".tabela-ficha").nth(i).locator("th", has_text="Altura").get_attribute("aria-sort")
+        assert depois in ("ascending", "descending") and depois != antes
