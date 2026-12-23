@@ -146,6 +146,13 @@
     {
      "age": 30,
      "club": "Al-Ula FC",
+     "value": 2600000,
+     "currency": "€",
+     "recordedDate": "09/12/2026"
+    },
+    {
+     "age": 30,
+     "club": "Al-Ula FC",
      "value": 2800000,
      "currency": "€",
      "recordedDate": "04/06/2026"
@@ -319,5 +326,5 @@
    ]
   }
  ],
- "_coletado_em": "2026-12-16T04:31:06.304036+00:00"
+ "_coletado_em": "2026-12-23T06:15:53.747147+00:00"
 }

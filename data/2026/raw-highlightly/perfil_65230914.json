@@ -97,6 +97,13 @@
     {
      "age": 21,
      "club": "Red Bull Bragantino",
+     "value": 6000000,
+     "currency": "€",
+     "recordedDate": "09/12/2026"
+    },
+    {
+     "age": 21,
+     "club": "Red Bull Bragantino",
      "value": 4000000,
      "currency": "€",
      "recordedDate": "28/09/2026"
@@ -149,5 +156,5 @@
    ]
   }
  ],
- "_coletado_em": "2026-12-16T04:30:55.046310+00:00"
+ "_coletado_em": "2026-12-23T06:15:41.989237+00:00"
 }

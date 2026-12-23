@@ -55,11 +55,18 @@
      "club": "Gil Vicente FC",
      "value": 300000,
      "currency": "€",
+     "recordedDate": "14/12/2026"
+    },
+    {
+     "age": 20,
+     "club": "Gil Vicente FC",
+     "value": 300000,
+     "currency": "€",
      "recordedDate": "29/09/2026"
     }
    ],
    "injuries": []
   }
  ],
- "_coletado_em": "2026-12-16T04:31:00.458375+00:00"
+ "_coletado_em": "2026-12-23T06:15:47.907434+00:00"
 }

@@ -9,8 +9,8 @@
     "club": {
      "current": "Santos FC",
      "joinedAt": "09/09/2026",
-     "contractExpiry": "31/12/2026",
-     "latestContractExtension": null
+     "contractExpiry": "31/12/2029",
+     "latestContractExtension": "17/12/2026"
     },
     "foot": "right",
     "height": "1,74 m",
@@ -26,6 +26,11 @@
    },
    "rumours": {
     "current": [
+     {
+      "club": "Clube de Regatas Vasco da Gama",
+      "rumourDate": "09/12/2026",
+      "transferProbability": "N/A"
+     },
      {
       "club": "Grêmio Foot-Ball Porto Alegrense",
       "rumourDate": "13/11/2026",
@@ -318,6 +323,13 @@
     }
    ],
    "marketValue": [
+    {
+     "age": 30,
+     "club": "Santos FC",
+     "value": 5000000,
+     "currency": "€",
+     "recordedDate": "09/12/2026"
+    },
     {
      "age": 30,
      "club": "Santos FC",
@@ -674,5 +686,5 @@
    ]
   }
  ],
- "_coletado_em": "2026-12-16T04:30:52.829038+00:00"
+ "_coletado_em": "2026-12-23T06:15:39.766349+00:00"
 }
