@@ -3,6 +3,7 @@
 // suspensões; algumas competições zeram cartões em certas fases) e lesões pelo perfil dos jogadores.
 import { bola, D, data, ENCERRADO, h, num, pct, vazio } from "./comum.js";
 import { MANUAL } from "./manual.js";
+import { hojeBR } from "./acessos.js";
 import { campinho } from "./graficos.js";
 import { abrirJogador, agregarJogadores } from "./jogadores.js";
 
@@ -57,7 +58,7 @@ export function desfalques(p) {
   const lesionados = (D.bruto.perfis ?? []).filter((x) => x.lesao_atual && /flamengo/i.test(x.clube_atual ?? ""))
     .map((x) => ({ id: x.jogador_id, nome: x.jogador, motivo: x.lesao_atual + (x.lesao_volta ? ` (volta prevista ${data(x.lesao_volta + "T12:00:00Z")})` : "") }));
   // lesões cadastradas no admin (a fonte não traz as recentes); valem enquanto a volta prevista não passou
-  const hoje = new Date().toISOString().slice(0, 10);
+  const hoje = hojeBR(); // pelo UTC, a lesão sumia às 21h da véspera da volta
   for (const [id, l] of Object.entries(MANUAL.lesoes)) {
     if (lesionados.some((x) => x.id === Number(id)) || (l.volta && l.volta < hoje)) continue;
     lesionados.push({ id: Number(id), nome: l.nome, motivo: (l.motivo || "lesionado") + (l.volta ? ` (volta prevista ${data(l.volta + "T12:00:00Z")})` : "") });
@@ -243,9 +244,9 @@ export function secoesPreview(p) {
         naComp.length ? h("p", {}, h("b", {}, `${p.competicao}, ${p.mando === "Fora" ? "fora de casa" : "em casa"}: `),
           `${conta(naComp, "V")}V ${conta(naComp, "E")}E ${conta(naComp, "D")}D · ${pct(pts(naComp) / (3 * naComp.length), 0)} de aproveitamento`) : null,
         p.arbitro ? h("p", {}, h("b", {}, `Árbitro ${p.arbitro}: `), comArbitro.length
-          ? `${comArbitro.length} jogo${comArbitro.length > 1 ? "s" : ""} do Flamengo em 2026 (${conta(comArbitro, "V")}V ${conta(comArbitro, "E")}E ${conta(comArbitro, "D")}D)`
+          ? `${comArbitro.length} jogo${comArbitro.length > 1 ? "s" : ""} do Flamengo em ${D.bruto.meta.temporada} (${conta(comArbitro, "V")}V ${conta(comArbitro, "E")}E ${conta(comArbitro, "D")}D)`
             + (cartoes.length ? ` · ${num(cartoes.reduce((a, b) => a + b, 0) / cartoes.length, 1)} amarelos por jogo para o Flamengo` : "")
-          : "primeiro jogo dele com o Flamengo em 2026.") : null)),
+          : `primeiro jogo dele com o Flamengo em ${D.bruto.meta.temporada}.`) : null)),
   ];
   const desenhar = () => {
     if (!timeFla) return;

@@ -50,6 +50,8 @@ export const serverTimestamp = () => "agora";
 export const getFirestore = () => ({});
 export const collection = (db, nome) => ({ nome });
 export const orderBy = () => null;
+export const where = () => null;
+export const documentId = () => "__name__";
 export const limit = () => null;
 export const query = (c) => c;
 export const getDocs = async (c) => ({ docs: c.nome === 'acessos'

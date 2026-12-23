@@ -161,3 +161,19 @@ def test_numeros_por_jogador_e_sequencias(regras):
     assert r["seq"]["Vitórias seguidas"] == [2, 1]
     assert r["seq"]["Marcando gol"] == [3, 1]
     assert r["primeiro"] == ["fla", None, None, "adv", None]  # só jogos com lances de gol
+
+
+def test_lesao_vale_ate_a_volta_no_horario_de_brasilia(regras):
+    """29/08 às 21h30 em Brasília já é dia 30 em UTC: a lesão com volta no dia 29 ainda conta."""
+    regras.clock.set_fixed_time("2026-08-30T00:30:00Z")
+    lesionados = """async (volta) => {
+      const { D } = await import('/comum.js');
+      const { MANUAL } = await import('/manual.js');
+      const { desfalques } = await import('/preview.js');
+      MANUAL.lesoes = { 999: { nome: 'Machucado', motivo: '', volta } };
+      const d = desfalques(D.calendario.find((c) => c.id_partida === 5));
+      MANUAL.lesoes = {};
+      return d.lesionados.map((x) => x.nome);
+    }"""
+    assert "Machucado" in regras.evaluate(lesionados, "2026-08-29")
+    assert "Machucado" not in regras.evaluate(lesionados, "2026-08-28")

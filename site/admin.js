@@ -111,6 +111,8 @@ async function sair() {
 }
 
 // ---------- carga dos dados ----------
+const diaHa = (n) => new Date(new Date(`${hojeBR()}T12:00:00Z`) - n * 864e5).toISOString().slice(0, 10);
+
 async function carregarPainel(usuario) {
   aviso("Administração", "Carregando dados…");
   const { F, db } = fb;
@@ -119,7 +121,8 @@ async function carregarPainel(usuario) {
   let acessos, opinioes;
   try {
     [acessos, opinioes] = await Promise.all([
-      F.getDocs(F.collection(db, "acessos")),
+      // últimos 400 dias até hoje: qualquer um pode criar contadores de outras datas, e ler a coleção inteira gasta a cota
+      F.getDocs(F.query(F.collection(db, "acessos"), F.where(F.documentId(), ">=", diaHa(400)), F.where(F.documentId(), "<=", hojeBR()))),
       F.getDocs(F.query(F.collection(db, "opinioes"), F.orderBy("criado_em", "desc"), F.limit(300))),
     ]);
   } catch (e) {
@@ -262,7 +265,7 @@ function secaoAcessos() {
   const v7 = somaCampo(periodo(7), "visitas"), v7a = somaCampo(periodo(7, 7), "visitas");
   return {
     elementos: [
-      h("div", { class: "kpis" }, kpi("Hoje", periodo(1)), kpi("7 dias", periodo(7), variacao(v7, v7a)), kpi("30 dias", periodo(30)), kpi("Desde o início", reais),
+      h("div", { class: "kpis" }, kpi("Hoje", periodo(1)), kpi("7 dias", periodo(7), variacao(v7, v7a)), kpi("30 dias", periodo(30)), kpi("Em 400 dias", reais),
         h("div", { class: "kpi" }, h("div", { class: "rotulo" }, "Seus acessos (30 dias)"), h("div", { class: "valor" }, num(somaCampo(periodo(30), "dono"))),
           h("div", { class: "extra" }, `hoje ${num(somaCampo(periodo(1), "dono"))} · fora dos números ao lado`))),
       h("article", { class: "cartao" }, h("h2", {}, "Visitas por dia"), h("p", { class: "sutil" }, "Últimos 30 dias, só do público (sem os seus acessos)."),
@@ -414,7 +417,7 @@ function secaoColeta() {
           linha("Cota na última coleta", s.cota != null ? `${s.cota} de 100 restantes` : "–"))),
         s.horas > 30 ? h("p", { class: "erro" }, "A última coleta tem mais de 30 h: confira as execuções abaixo.") : null),
       h("article", { class: "cartao" }, h("h2", {}, "Ações"),
-        h("p", { class: "sutil" }, "A coleta roda sozinha (cron-job.org a cada 30 min decide se há algo a baixar). Para forçar agora: GitHub → Actions → "
+        h("p", { class: "sutil" }, "A coleta roda sozinha (cron-job.org a cada 15 min decide se há algo a baixar). Para forçar agora: GitHub → Actions → "
           + "Atualizar dados → Run workflow, marcando \"forçar\"."),
         h("ul", { class: "lista-simples" }, LINKS.map(([t, url]) => h("li", {}, h("a", { href: url, target: "_blank", rel: "noopener" }, t + " ↗")))))),
     h("article", { class: "cartao" }, h("h2", {}, "Coletas"),
@@ -468,7 +471,7 @@ function secaoCadastros() {
         + "Se for permission-denied, as regras do Firestore com a coleção manual ainda não foram publicadas."))] };
   }
   const { lesoes, transmissao } = st.cadastros;
-  const hoje = new Date().toISOString().slice(0, 10);
+  const hoje = hojeBR();
   const elenco = elencoParaCadastro();
   const selJogador = h("select", { "aria-label": "Jogador" }, h("option", { value: "" }, "Jogador…"),
     elenco.map(([id, nome]) => h("option", { value: id }, nome)));
