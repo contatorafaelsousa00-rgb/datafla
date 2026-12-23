@@ -198,10 +198,18 @@ def _precisa_coletar(jogo: dict, agora: datetime | None = None) -> bool:
             and agora - coletado >= timedelta(hours=HORAS_ENTRE_RECOLETAS))
 
 
-def planejar(agora: datetime | None = None) -> tuple[bool, str]:
-    """Decide, sem chamar a API, se vale coletar agora (o workflow é disparado a cada 30 min).
+def _espera_do_atrasado(atraso: timedelta) -> timedelta:
+    """Intervalo entre tentativas de um jogo que já devia ter chegado. Na 1ª hora, toda execução (15 min); depois espaça:
+    um jogo adiado que a fonte não marca, ou sem detalhe, gastaria a cota do dia inteiro em tentativas."""
+    if atraso < timedelta(hours=1):
+        return timedelta(0)
+    return timedelta(hours=1) if atraso < timedelta(hours=6) else timedelta(hours=6)
 
-    Coleta quando: um jogo já deveria ter terminado (início + 2h10) e ainda não foi baixado; o próximo jogo
+
+def planejar(agora: datetime | None = None) -> tuple[bool, str]:
+    """Decide, sem chamar a API, se vale coletar agora (o workflow é disparado a cada 15 min).
+
+    Coleta quando: um jogo já deveria ter terminado (início + 2h10) e ainda não foi baixado (cada vez mais espaçado); o próximo jogo
     começa em menos de 24 h e a previsão dele tem 6 h ou mais (1 h ou mais nas 2 h finais); ou a última coleta tem
     24 h (atualização diária, que também recoleta os jogos das últimas 48 h).
     """
@@ -216,7 +224,7 @@ def planejar(agora: datetime | None = None) -> tuple[bool, str]:
         inicio = _data(jogo)
         if not (agora - timedelta(hours=config.JANELA_RECOLETA_HORAS) <= inicio <= agora - DURACAO_ESPERADA):
             continue
-        if ler_raw(f"partida_{jogo['id']}") is None:
+        if ler_raw(f"partida_{jogo['id']}") is None and idade >= _espera_do_atrasado(agora - inicio - DURACAO_ESPERADA):
             rival = jogo["awayTeam"]["name"] if jogo["homeTeam"]["id"] == config.TEAM_ID else jogo["homeTeam"]["name"]
             return True, f"jogo contra {rival} já terminou e ainda não foi baixado"
     prox = proximo_jogo(lista["data"], agora)
@@ -227,7 +235,7 @@ def planejar(agora: datetime | None = None) -> tuple[bool, str]:
     for arq in sorted(config.RAW_DIR.glob("liga_*.json")):
         n = jogos_sem_resultado(arq.stem, agora)
         salvo = ler_raw(arq.stem) or {}
-        # tentativa que falhou também conta: sem isso, cada execução (30 min) gastaria cota numa liga com erro
+        # tentativa que falhou também conta: sem isso, cada execução (15 min) gastaria cota numa liga com erro
         coletado = ultima_tentativa(salvo) if "_coletado_em" in salvo else agora
         if n and agora - coletado >= timedelta(hours=HORAS_LIGA_RODADA):
             return True, f"{n} jogo(s) do Brasileirão terminaram depois da última tabela: renova a rodada"

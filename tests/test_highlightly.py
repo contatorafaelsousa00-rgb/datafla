@@ -1,5 +1,7 @@
 """Normalização das respostas da Highlightly (formato conferido com um jogo real de 2026)."""
 
+from datetime import datetime, timedelta, timezone
+
 from coleta import config, highlightly as hl, validar
 
 FLA, ADV = 108861, 106308
@@ -552,3 +554,20 @@ def test_recoleta_vazia_nao_apaga_o_que_ja_estava_salvo(tmp_path, monkeypatch):
     assert salvo["boxscore"] == boa["boxscore"]
     assert salvo["match"]["events"] == boa["match"]["events"] and salvo["match"]["events"]
     assert salvo["_coletado_em"] > "2026-10-02", "a recoleta conta como feita"
+
+
+def test_jogo_que_nunca_chega_e_tentado_cada_vez_menos(tmp_path, monkeypatch):
+    """Adiado que a fonte deixa como "Not started": simula o disparo de 15 em 15 min por 48 h."""
+    from coleta.api import salvar_raw
+    jogos = [_jogo(1, "2026-10-15T20:00:00.000Z")]
+    _cenario(tmp_path, monkeypatch, jogos, lista_coletada="2026-10-15T19:00:00+00:00")
+    agora, tentativas = datetime(2026, 10, 15, 22, 15, tzinfo=timezone.utc), []
+    for _ in range(4 * 48):
+        coletar, motivo = hl.planejar(agora)
+        if coletar:
+            tentativas.append(agora)
+            salvar_raw(hl.ARQ_JOGOS, {"data": jogos, "_coletado_em": agora.isoformat()}, tmp_path)
+        agora += timedelta(minutes=15)
+    na_1a_hora = [t for t in tentativas if t < datetime(2026, 10, 15, 23, 10, tzinfo=timezone.utc)]
+    assert len(na_1a_hora) == 4, "logo depois do apito, toda execução tenta"
+    assert len(tentativas) <= 18, f"{len(tentativas)} coletas por um jogo só"
