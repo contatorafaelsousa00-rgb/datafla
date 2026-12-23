@@ -37,7 +37,7 @@ const NOME_REGRA = { minutos: "Minutos somados", finalizacoes: "Finalizações (
 const SECOES = [["geral", "Visão geral"], ["acessos", "Acessos"], ["opinioes", "Opiniões"], ["cadastros", "Cadastros"], ["coleta", "Coleta"], ["qualidade", "Qualidade dos dados"]];
 
 let fb; // SDK do Firebase, carregado na primeira abertura
-const st = { secao: "geral", usuario: null, acessos: [], opinioes: [], historico: [], execucoes: null, filtroOp: "todas", busca: "", regra: "",
+const st = { secao: "geral", usuario: null, acessos: [], opinioes: [], historico: [], temporadas: [], execucoes: null, filtroOp: "todas", busca: "", regra: "",
   cadastros: { lesoes: {}, transmissao: {} }, cadastrosErro: null };
 
 async function carregarSdk() {
@@ -114,7 +114,8 @@ async function sair() {
 async function carregarPainel(usuario) {
   aviso("Administração", "Carregando dados…");
   const { F, db } = fb;
-  const [historico, execucoes] = await Promise.all([buscarHistorico(), buscarExecucoes()]);
+  const [temporadas, execucoes] = await Promise.all([buscarTemporadas(), buscarExecucoes()]);
+  const historico = await buscarHistorico(temporadas);
   let acessos, opinioes;
   try {
     [acessos, opinioes] = await Promise.all([
@@ -137,7 +138,7 @@ async function carregarPainel(usuario) {
     st.cadastrosErro = null;
   } catch (e) { st.cadastrosErro = e?.code ?? e.message; }
   Object.assign(st, {
-    usuario, historico, execucoes,
+    usuario, historico, temporadas, execucoes,
     acessos: acessos.docs.map((d) => ({ dia: d.id, ...d.data() })),
     opinioes: opinioes.docs.map((d) => ({ id: d.id, ref: d.ref, ...d.data() })),
   });
@@ -193,8 +194,10 @@ const variacao = (atual, antes) => (antes ? `${atual >= antes ? "+" : ""}${pct((
 
 function situacaoColeta() {
   const b = D.bruto;
-  const coletado = new Date(b.meta.coletado_em ?? b.meta.gerado_em);
-  const horas = (Date.now() - coletado) / 36e5;
+  // a coleta mais recente de qualquer temporada: na virada do ano, a que está aberta aqui pode ser a que já acabou
+  const ultima = [b.meta.coletado_em ?? b.meta.gerado_em, ...st.temporadas.map((t) => t.coletado_em)].filter(Boolean).sort().at(-1);
+  const coletado = ultima ? new Date(ultima) : null;
+  const horas = coletado ? (Date.now() - coletado) / 36e5 : null;
   const encerrados = (b.calendario ?? []).filter((j) => ENCERRADO.has(j.status));
   const baixados = new Set(b.partidas.map((p) => p.id_partida));
   const pendentes = encerrados.filter((j) => !baixados.has(j.id_partida) && j.status !== "WO");
@@ -217,6 +220,7 @@ function secaoGeral() {
     : r.conclusion !== "success" ? `falhou (${r.conclusion})` : "ok");
   // pendências: o que pede ação, do mais grave para o menos
   const pend = [];
+  if (D.bruto.meta.falhou) pend.push(["erro", "O site não conseguiu carregar os dados da temporada: os visitantes veem um aviso no lugar do painel.", "coleta"]);
   if (s.horas > 30) pend.push(["erro", `A última coleta foi há ${num(s.horas, 0)} h (o normal é até 24 h).`, "coleta"]);
   if (c.falhas) pend.push(["erro", `${c.falhas} execução${c.falhas > 1 ? "ões" : ""} do workflow com falha nas últimas 20.`, "coleta"]);
   if (s.pendentes.length) pend.push(["alerta", `${s.pendentes.length} jogo(s) encerrado(s) ainda sem detalhes: ${s.pendentes.slice(0, 3).map((j) => j.adversario).join(", ")}.`, "coleta"]);
@@ -227,8 +231,8 @@ function secaoGeral() {
 
   return { elementos: [
     h("div", { class: "admin-grade-status" },
-      cartaoStatus(s.horas > 30 ? "erro" : "ok", "Última coleta", `há ${s.horas < 1 ? "menos de 1 h" : `${num(s.horas, 0)} h`}`,
-        `${dataLonga(s.coletado.toISOString())} · ${horaBR(s.coletado.toISOString())}`, "coleta"),
+      cartaoStatus(!s.coletado || s.horas > 30 ? "erro" : "ok", "Última coleta", !s.coletado ? "sem dados" : `há ${s.horas < 1 ? "menos de 1 h" : `${num(s.horas, 0)} h`}`,
+        s.coletado ? quandoBR(s.coletado.toISOString()) : "os dados do site não carregaram", "coleta"),
       cartaoStatus(c.falhas ? "alerta" : "ok", "Workflow", `última: ${resultadoExec(s.ultimaExec)}`,
         (s.ultimaExec ? quandoBR(s.ultimaExec.created_at) : "") + (c.falhas ? ` · ${c.falhas} falha${c.falhas > 1 ? "s" : ""} nas últimas 20` : ""), "coleta"),
       cartaoStatus("neutro", "Próxima coleta pós-jogo", s.posJogo ? `${data(s.posJogo.toISOString())} · ${horaBR(s.posJogo.toISOString())}` : "–",
@@ -339,9 +343,18 @@ function secaoOpinioes() {
 const URL_EXECUCOES = "https://api.github.com/repos/contatorafaelsousa00-rgb/datafla/actions/workflows/atualizar.yml/runs?per_page=20";
 const GATILHO = { workflow_dispatch: "disparo externo / manual", schedule: "agenda do GitHub", push: "publicação" };
 
-async function buscarHistorico() {
+async function buscarTemporadas() {
   try {
-    const r = await fetch(`dados/atualizacoes-${D.bruto.meta.temporada}.json`, { cache: "no-store" });
+    const r = await fetch("dados/temporadas.json", { cache: "no-store" });
+    return r.ok ? await r.json() : [];
+  } catch { return []; }
+}
+
+// Histórico da temporada que está sendo coletada (a da coleta mais recente)
+async function buscarHistorico(temporadas) {
+  const ano = temporadas.filter((t) => t.coletado_em).sort((a, b) => b.coletado_em.localeCompare(a.coletado_em))[0]?.temporada ?? D.bruto.meta.temporada;
+  try {
+    const r = await fetch(`dados/atualizacoes-${ano}.json`, { cache: "no-store" });
     return r.ok ? (await r.json()).reverse() : [];
   } catch { return []; }
 }
@@ -392,7 +405,7 @@ function secaoColeta() {
     h("div", { class: "grade-2" },
       h("article", { class: "cartao" }, h("h2", {}, "Situação"),
         h("table", { class: "tabela admin-situacao" }, h("tbody", {},
-          linha("Última coleta", `${quandoBR(s.coletado.toISOString())} (há ${s.horas < 1 ? "menos de 1 h" : `${num(s.horas, 0)} h`})`),
+          linha("Última coleta", s.coletado ? `${quandoBR(s.coletado.toISOString())} (há ${s.horas < 1 ? "menos de 1 h" : `${num(s.horas, 0)} h`})` : "sem dados"),
           linha("Jogos encerrados no calendário", num(s.encerrados.length)),
           linha("Com detalhes baixados", num(s.baixados.size)),
           linha("Pendentes", s.pendentes.length ? `${s.pendentes.length} (${s.pendentes.slice(0, 3).map((j) => j.adversario).join(", ")}${s.pendentes.length > 3 ? "…" : ""})` : "nenhum"),

@@ -205,3 +205,19 @@ def test_admin_sem_leitura_dos_cadastros_nao_deixa_salvar(admin):
     pg.evaluate("() => { window.__semLeitura = false }")
     pg.click(".admin-cabecalho button:has-text('Atualizar')")
     pg.wait_for_selector(".admin-form")
+
+
+def test_admin_abre_mesmo_sem_os_dados_do_site(admin):
+    """É na falha que o admin mais importa: sem o JSON da temporada, ele abre e diz o que houve."""
+    pg = admin.pg
+    pg.route("**/dados/20*.json", lambda r: r.abort())
+    pg.reload(wait_until="networkidle")
+    pg.wait_for_selector(".admin-layout")
+    assert "não conseguiu carregar os dados" in pg.inner_text(".admin-pendencias")
+    for secao in ("acessos", "cadastros", "coleta", "qualidade"):
+        pg.evaluate(f"location.hash = '#admin/{secao}'")
+        pg.wait_for_timeout(200)
+        assert pg.locator(".admin-conteudo h2").count() >= 1, secao
+    falhas = [e for e in admin.erros if "Failed to load resource" not in e]
+    admin.erros.clear()
+    assert falhas == []

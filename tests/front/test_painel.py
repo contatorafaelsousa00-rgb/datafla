@@ -5,6 +5,7 @@ mata-mata é testada com jogos inventados, injetados na página."""
 from __future__ import annotations
 
 import json
+import re
 import struct
 from pathlib import Path
 
@@ -246,13 +247,14 @@ def test_avisa_quando_ha_dados_novos(pagina_escura):
     def nova_versao(rota):
         resp = rota.fetch()
         dados = resp.json()
-        dados["meta"]["coletado_em"] = "2099-01-01T00:00:00+00:00"
+        for t in dados:
+            t["coletado_em"] = "2099-01-01T00:00:00+00:00"
         rota.fulfill(response=resp, body=json.dumps(dados))
 
-    pg.route("**/dados/*.json", nova_versao)
+    pg.route("**/dados/temporadas.json", nova_versao)
     pg.evaluate(conferir)
     assert pg.locator("#aviso-novidade button").inner_text() == "Atualizar"
-    pg.unroute("**/dados/*.json")
+    pg.unroute("**/dados/temporadas.json")
     pg.evaluate("() => document.getElementById('aviso-novidade').remove()")
     assert pagina_escura.erros == []
 
@@ -284,3 +286,47 @@ def test_simulacao_nao_fica_salva(pagina_escura):
     pg.wait_for_selector("#aba-classificacao table")
     assert pg.locator(".aviso-simulacao").count() == 0
     assert pg.evaluate("() => localStorage.getItem('datafla-palpites')") is None
+
+
+# ---------- carga ----------
+
+def test_modulos_pre_carregados_sao_os_do_painel():
+    """index.html adianta o download de todos os módulos que o app.js importa (direta ou indiretamente)."""
+    site = Path(fumaca.SITE)
+    vistos, fila = set(), ["app.js"]
+    while fila:
+        nome = fila.pop()
+        if nome not in vistos:
+            vistos.add(nome)
+            fila += re.findall(r'^import .* from "\./([\w-]+\.js)"', (site / nome).read_text(encoding="utf-8"), re.M)
+    listados = re.findall(r'rel="modulepreload" href="([\w-]+\.js)"', (site / "index.html").read_text(encoding="utf-8"))
+    assert sorted(listados) == sorted(vistos)
+
+
+def test_falha_ao_carregar_os_dados_mostra_aviso_e_nao_quebra(celular):
+    pg = celular.pg
+    pg.route("**/dados/20*.json", lambda r: r.abort())
+    celular.abrir("?aba=temporada", "main .cartao")
+    assert "Não foi possível carregar os dados" in pg.inner_text("main")
+    assert pg.locator("main button:has-text('Tentar de novo')").count() == 1
+    pg.set_viewport_size({"width": 700, "height": 800})  # redimensionar redesenhava por cima de uma tela que não existe
+    pg.wait_for_timeout(300)
+    falhas = [e for e in celular.erros if "Failed to load resource" not in e]
+    celular.erros.clear()
+    assert falhas == []
+
+
+def test_temporada_nova_sem_jogos_e_anunciada(celular):
+    """Janeiro, antes da estreia: abre na temporada que acabou e aponta para o calendário da nova."""
+    pg = celular.pg
+
+    def com_nova(rota):
+        resp = rota.fetch()
+        dados = resp.json()
+        rota.fulfill(response=resp, body=json.dumps([{**dados[0], "temporada": dados[0]["temporada"] + 1, "jogos": 0}, *dados]))
+
+    pg.route("**/dados/temporadas.json", com_nova)
+    celular.abrir("?aba=temporada", "#aba-temporada svg")
+    atual = fumaca.dados_da_tela_inicial()["meta"]["temporada"]
+    assert f"temporada {atual + 1} já tem jogos marcados" in pg.inner_text("#aviso-temporada")
+    assert pg.evaluate("document.documentElement.scrollWidth") <= 390

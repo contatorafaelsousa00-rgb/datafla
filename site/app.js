@@ -158,15 +158,26 @@ function montarAdmin() {
 }
 
 export function render() {
+  if (semTela) return; // os dados não carregaram: a tela é só o aviso de semDados
   const js = filtrados();
   ({ temporada: renderTemporada, jogos: renderJogos, jogadores: renderJogadores, elenco: renderElenco,
     estilo: renderEstilo, numeros: renderNumeros, classificacao: renderClassificacao, opiniao: () => {} })[estado.aba](js);
   if ($("modal-jogador").open) renderPerfil(js, agregarJogadores(js));
 }
 
-function semDados(msg) {
-  document.querySelector("main").replaceChildren(h("div", { class: "cartao" }, h("h2", {}, "Sem dados ainda"),
-    h("p", { class: "sutil" }, msg)));
+let semTela = false;
+// Dados que não carregaram. O admin continua abrindo (é onde se vê o que falhou), por isso D fica com uma temporada vazia.
+function semDados(ano = null) {
+  semTela = true;
+  if (!D) {
+    definirDados(preparar({ partidas: [], calendario: [], jogadores: [], eventos: [], estatisticas: [],
+      meta: { temporada: ano, falhou: true } }));
+  }
+  const local = ["localhost", "127.0.0.1"].includes(location.hostname);
+  document.querySelector("main").replaceChildren(h("div", { class: "cartao" }, h("h2", {}, "Não foi possível carregar os dados"),
+    h("p", { class: "sutil" }, "Confira a sua conexão e tente de novo. Se continuar, o site pode estar sendo atualizado: volte em alguns minutos."),
+    local ? h("p", { class: "sutil" }, "Desenvolvimento: gere site/dados/ com python -m coleta.coletar processar, ou abra com ?demo=1.") : null,
+    h("div", { class: "acoes" }, h("button", { type: "button", class: "botao-primario", onclick: () => location.reload() }, "Tentar de novo"))));
 }
 
 async function buscarJson(caminho) {
@@ -194,11 +205,12 @@ let ultimaConferencia = Date.now();
 
 export async function conferirNovidade(forcar = false) {
   if (!forcar && (document.hidden || Date.now() - ultimaConferencia < INTERVALO_NOVIDADE)) return;
-  if (!D?.bruto?.meta || document.getElementById("aviso-novidade")) return;
+  if (semTela || !D?.bruto?.meta || document.getElementById("aviso-novidade")) return;
   ultimaConferencia = Date.now();
   try {
-    const novo = await buscarJson(`${D.bruto.meta.temporada}.json`);
-    if (versaoDados(novo) === versaoDados(D.bruto)) return;
+    // o índice (menos de 1 KB) já diz a hora da coleta de cada temporada: não precisa baixar os dados inteiros
+    const novo = (await buscarJson("temporadas.json")).find((t) => t.temporada === D.bruto.meta.temporada);
+    if (!novo || (novo.coletado_em ?? novo.gerado_em) === versaoDados(D.bruto)) return;
   } catch { return; } // sem rede agora: tenta de novo mais tarde
   // Com a tela de um jogo aberta, o aviso entra nela (o <dialog> fica por cima da página)
   (document.querySelector("dialog[open]") ?? document.body).append(h("div", { id: "aviso-novidade", role: "status" },
@@ -206,15 +218,18 @@ export async function conferirNovidade(forcar = false) {
     h("button", { type: "button", class: "botao-primario", onclick: () => location.reload() }, "Atualizar")));
 }
 
-async function carregarTemporada(ano) {
+// `emParalelo`: o que precisa estar pronto antes de desenhar, baixado ao mesmo tempo que os dados
+async function carregarTemporada(ano, emParalelo = null) {
   document.querySelector("main").style.opacity = ".5";
   try {
-    definirDados(preparar(await buscarJson(`${ano}.json`)));
+    const [bruto] = await Promise.all([buscarJson(`${ano}.json`), emParalelo]);
+    definirDados(preparar(bruto));
     carregarExtras(D);
   } catch (e) {
+    console.warn(`temporada ${ano}:`, e);
     document.querySelector("main").style.opacity = "";
-    semDados(`Não foi possível carregar a temporada ${ano} (${e.message}).`);
-    return;
+    semDados(ano);
+    return false;
   }
   document.querySelector("main").style.opacity = "";
   const url = new URL(location);
@@ -226,12 +241,25 @@ async function carregarTemporada(ano) {
   $("atualizado").textContent = `Temporada ${ano} · atualizado em ${new Date(D.bruto.meta.coletado_em ?? D.bruto.meta.gerado_em).toLocaleString("pt-BR", { timeZone: "America/Sao_Paulo", dateStyle: "short", timeStyle: "short" })}`;
   estado.jogador = null;
   estado.jogo = null;
+  estado.compararA = estado.compararB = null; // o rival escolhido pode não estar no campeonato da outra temporada
   montarTemporadas(ano);
+  avisarTemporadaNova(ano);
   montarCompeticoes();
   montarMeses();
   filtrosDaUrl();
   sincronizarFiltros();
   render();
+  return true;
+}
+
+// Em janeiro, antes da estreia, o site abre na temporada que acabou: o aviso leva ao calendário da nova
+function avisarTemporadaNova(ano) {
+  const nova = TEMPORADAS.find((t) => t.temporada > ano && !t.jogos);
+  $("aviso-temporada").hidden = !nova;
+  if (nova) {
+    $("aviso-temporada").replaceChildren(`A temporada ${nova.temporada} já tem jogos marcados. `,
+      h("button", { type: "button", class: "botao-secundario", onclick: () => carregarTemporada(nova.temporada) }, `Ver ${nova.temporada}`));
+  }
 }
 
 async function iniciar() {
@@ -241,7 +269,9 @@ async function iniciar() {
     TEMPORADAS = [];
   }
   if (!TEMPORADAS.length) {
-    semDados("Rode a coleta (python -m coleta.coletar tudo) para gerar site/dados/, ou abra com ?demo=1 para ver dados fictícios.");
+    semDados();
+    montarAdmin();
+    rotaAdmin();
     return;
   }
   const params = new URLSearchParams(location.search);
@@ -258,8 +288,7 @@ async function iniciar() {
   const aba = params.get("aba");
   if (aba && document.getElementById(`aba-${aba}`)) marcarAba(aba);
   registrarVisita(estado.aba);
-  await manual;
-  await carregarTemporada(ano);
+  if (!(await carregarTemporada(ano, manual))) { rotaAdmin(); return; }
   estado.subElenco = params.get("sub") === "ficha" ? "ficha" : "desempenho";
   estado.tabelaComp = { libertadores: "Libertadores", "copa-do-brasil": "Copa do Brasil", carioca: "Carioca" }[params.get("tabela")] ?? "Brasileirão";
   const jogo = Number(params.get("jogo"));

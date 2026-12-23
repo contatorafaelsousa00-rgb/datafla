@@ -693,7 +693,7 @@ html:has(dialog[open]) { overflow: hidden; } /* com jogo/perfil aberto, só a te
 .bloco-penalti h3 { font-size: 13px; margin: 10px 0 4px; }
 @media (max-width: 760px) { .tabela-ranking td, .tabela-ranking th { padding-left: 5px; padding-right: 5px; } .tabela-ranking .link-jogador { gap: 5px; } }
 /* ---------- tela de administração (#admin) ---------- */
-body.modo-admin main, body.modo-admin .rodape, body.modo-admin #aviso-demo { display: none; }
+body.modo-admin main, body.modo-admin .rodape, body.modo-admin > .aviso { display: none; }
 .tela-admin { max-width: 1400px; margin: 0 auto; padding: 20px 16px 48px; }
 .admin-cabecalho { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; flex-wrap: wrap;
   padding-bottom: 16px; margin-bottom: 18px; border-bottom: 1px solid var(--grade); }

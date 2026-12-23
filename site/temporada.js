@@ -1,6 +1,6 @@
 // Aba Temporada: cartão do próximo jogo, indicadores e gráficos da temporada.
 import { barrasHorizontais, colunasDivergentes, conteudoDica, dica, linhas, serie } from "./graficos.js";
-import { $, assinado, bola, comDetalhe, compOk, confronto, contar, corComp, D, data, dataLonga, dicaJogo, ENCERRADO, escudo, estado, filtrados, h, iconeComp, kpi, media, mostrar, movel, NOME_RES, num, pct, pontos, pontosDe, preencher, resultado, rotuloMes, soma, tagComp, textoConfronto, vazio } from "./comum.js";
+import { $, assinado, bola, comDetalhe, compOk, confronto, contar, corComp, D, data, dataLonga, dicaJogo, ENCERRADO, escudo, estado, filtrados, h, iconeComp, kpi, logoFla, media, mostrar, movel, NOME_RES, num, pct, pontos, pontosDe, preencher, resultado, rotuloMes, soma, tagComp, textoConfronto, vazio } from "./comum.js";
 import { transmissaoDe } from "./manual.js";
 import { abrirJogo, abrirProximo, barraProbabilidade } from "./jogos.js";
 import { trocarAba } from "./app.js";
@@ -39,8 +39,7 @@ export function renderProximo() {
   if (!mostrar("card-proximo", !!base)) return;
   // Detalhe (estádio, árbitro, clima, previsão) só existe para o próximo jogo geral, baixado a cada coleta.
   const p = { ...base, ...((D.bruto.proximo ?? []).find((x) => x.id_partida === base.id_partida) ?? {}) };
-  const logoFla = p.flamengo_logo ?? D.bruto.partidas.find((x) => x.flamengo_logo)?.flamengo_logo;
-  const fla = { nome: "Flamengo", logo: logoFla }, adv = { nome: p.adversario, logo: p.adversario_logo };
+  const fla = { nome: "Flamengo", logo: p.flamengo_logo ?? logoFla() }, adv = { nome: p.adversario, logo: p.adversario_logo };
   const [casa, fora] = p.mando === "Casa" ? [fla, adv] : [adv, fla];
   const lado = (t) => h("div", { class: "proximo-time" + (t === fla ? " fla" : "") },
     t.logo ? h("img", { src: t.logo, alt: "", width: 64, height: 64 }) : h("span", { class: "escudo-vazio" }), h("b", {}, t.nome));

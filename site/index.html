@@ -34,6 +34,25 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 56 56'%3E%3Crect width='56' height='56' rx='12' fill='%2317191C'/%3E%3Crect x='11' y='32' width='7' height='13' rx='2' fill='%235B6068'/%3E%3Crect x='21' y='25' width='7' height='20' rx='2' fill='%235B6068'/%3E%3Crect x='31' y='18' width='7' height='27' rx='2' fill='%238A9099'/%3E%3Crect x='41' y='10' width='7' height='35' rx='2' fill='%23FF3341'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="estilo.css">
+  <!-- Módulos baixados todos de uma vez (sem isso, um import só é descoberto depois do anterior). test_painel confere a lista -->
+  <link rel="modulepreload" href="acessos.js">
+  <link rel="modulepreload" href="app.js">
+  <link rel="modulepreload" href="calendario.js">
+  <link rel="modulepreload" href="classificacao.js">
+  <link rel="modulepreload" href="comum.js">
+  <link rel="modulepreload" href="copas.js">
+  <link rel="modulepreload" href="elenco.js">
+  <link rel="modulepreload" href="estilo.js">
+  <link rel="modulepreload" href="graficos.js">
+  <link rel="modulepreload" href="imagem.js">
+  <link rel="modulepreload" href="jogadores.js">
+  <link rel="modulepreload" href="jogos.js">
+  <link rel="modulepreload" href="manual.js">
+  <link rel="modulepreload" href="numeros.js">
+  <link rel="modulepreload" href="opiniao.js">
+  <link rel="modulepreload" href="preview.js">
+  <link rel="modulepreload" href="tabela-partida.js">
+  <link rel="modulepreload" href="temporada.js">
 </head>
 <body>
   <header class="topo">
@@ -60,6 +79,7 @@
   <div id="aviso-demo" class="aviso" hidden>
     Dados fictícios, gerados só para testar o painel. Não representam jogos nem jogadores reais.
   </div>
+  <div id="aviso-temporada" class="aviso" hidden></div>
 
   <!-- Administração: tela própria (#admin), montada por admin.js depois do login; esconde o painel enquanto aberta -->
   <section id="tela-admin" class="tela-admin" aria-label="Administração" hidden>
