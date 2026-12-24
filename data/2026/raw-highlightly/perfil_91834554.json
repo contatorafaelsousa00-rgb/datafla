@@ -13,7 +13,7 @@
      "latestContractExtension": null
     },
     "foot": "right",
-    "height": "1,78 m",
+    "height": "1,78 m",
     "fullName": "Ryan Roberto de Oliveira Dantas",
     "position": {
      "main": "Left Winger",
@@ -128,11 +128,18 @@
      "club": "Shakhtar Donetsk",
      "value": 4000000,
      "currency": "€",
+     "recordedDate": "11/12/2026"
+    },
+    {
+     "age": 18,
+     "club": "Shakhtar Donetsk",
+     "value": 4000000,
+     "currency": "€",
      "recordedDate": "21/09/2026"
     }
    ],
    "injuries": []
   }
  ],
- "_coletado_em": "2026-12-17T04:45:55.266174+00:00"
+ "_coletado_em": "2026-12-24T06:31:00.719955+00:00"
 }

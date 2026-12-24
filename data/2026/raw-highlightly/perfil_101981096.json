@@ -9,11 +9,11 @@
     "club": {
      "current": "CR Flamengo U20",
      "joinedAt": "02/09/2025",
-     "contractExpiry": "-",
+     "contractExpiry": null,
      "latestContractExtension": null
     },
     "foot": "right",
-    "height": "1,86 m",
+    "height": "1,86 m",
     "fullName": "Kaio Junior Camargo da Silva Lopes",
     "position": {
      "main": "Defensive Midfield",
@@ -53,5 +53,5 @@
    "injuries": []
   }
  ],
- "_coletado_em": "2026-12-17T04:45:42.113338+00:00"
+ "_coletado_em": "2026-12-24T06:30:46.172949+00:00"
 }
