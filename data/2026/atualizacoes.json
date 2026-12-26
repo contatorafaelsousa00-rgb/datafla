@@ -1955,5 +1955,17 @@
   "requisicoes": 21,
   "cota_restante": 79,
   "erro": null
+ },
+ {
+  "quando": "2026-12-26T07:01:06+00:00",
+  "origem": "disparo externo / manual",
+  "motivo": "atualização diária (última coleta há 24 h)",
+  "novos": [],
+  "recoletados": [],
+  "encerrados": 68,
+  "pendentes": 0,
+  "requisicoes": 9,
+  "cota_restante": 91,
+  "erro": null
  }
 ]
