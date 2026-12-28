@@ -13,7 +13,7 @@
      "latestContractExtension": null
     },
     "foot": "left",
-    "height": "1,83 m",
+    "height": "1,83 m",
     "fullName": "Lucas Tolentino Coelho de Lima",
     "position": {
      "main": "Attacking Midfield",
@@ -207,6 +207,11 @@
    },
    "relatedNews": [
     {
+     "url": "https://www.transfermarkt.com/brazil-market-values-vitao-rockets-566-roque-falls-as-serie-a-no-1-billing-splits-two-ways/view/news/491925",
+     "date": "Dec 9, 2026",
+     "title": "Brazil market values: Vitão rockets 566%, Roque falls as Série A No.1 billing splits two ways"
+    },
+    {
      "url": "https://www.transfermarkt.com/brazil-market-values-paqueta-drops-again-many-upgrades-at-athletico-paranaense/view/news/487641",
      "date": "Sep 28, 2026",
      "title": "Brazil market values: Paqueta drops again - Many upgrades at Athletico Paranaense"
@@ -255,11 +260,6 @@
      "url": "https://www.transfermarkt.com/isak-finally-ends-goal-drought-as-liverpool-ease-slot-pressure-with-west-ham-win/view/news/463575",
      "date": "Nov 30, 2025",
      "title": "Isak finally ends goal drought as Liverpool ease Slot pressure with West Ham win"
-    },
-    {
-     "url": "https://www.transfermarkt.com/fewest-premier-league-points-in-2025-amp-an-ageing-squad-whats-gone-wrong-at-west-ham-/view/news/462267",
-     "date": "Oct 31, 2025",
-     "title": "Fewest Premier League points in 2025 & an ageing squad - What's gone wrong at West Ham?"
     }
    ],
    "transfers": [
@@ -310,6 +310,13 @@
     }
    ],
    "marketValue": [
+    {
+     "age": 29,
+     "club": "CR Flamengo",
+     "value": 22000000,
+     "currency": "€",
+     "recordedDate": "09/12/2026"
+    },
     {
      "age": 29,
      "club": "CR Flamengo",
@@ -613,5 +620,5 @@
    ]
   }
  ],
- "_coletado_em": "2026-12-21T05:46:06.062619+00:00"
+ "_coletado_em": "2026-12-28T07:30:58.018408+00:00"
 }
