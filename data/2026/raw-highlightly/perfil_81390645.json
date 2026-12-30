@@ -9,11 +9,11 @@
     "club": {
      "current": "CR Flamengo U20",
      "joinedAt": "01/02/2025",
-     "contractExpiry": "-",
+     "contractExpiry": null,
      "latestContractExtension": null
     },
     "foot": "left",
-    "height": "1,88 m",
+    "height": "1,88 m",
     "fullName": "Pablo Lúcio",
     "position": {
      "main": "Defensive Midfield",
@@ -44,5 +44,5 @@
    "injuries": []
   }
  ],
- "_coletado_em": "2026-12-23T06:15:50.011255+00:00"
+ "_coletado_em": "2026-12-30T07:45:47.379485+00:00"
 }
