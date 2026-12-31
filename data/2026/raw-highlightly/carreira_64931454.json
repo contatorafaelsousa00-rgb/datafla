@@ -199,6 +199,25 @@
     {
      "club": "Sharjah FC",
      "type": "national cup",
+     "goals": 1,
+     "league": "UAE League Cup",
+     "season": "26/27",
+     "assists": 0,
+     "ownGoals": 0,
+     "redCards": 0,
+     "cleanSheets": 1,
+     "gamesPlayed": 4,
+     "yellowCards": 0,
+     "goalsConceded": 3,
+     "minutesPlayed": 281,
+     "substitutedIn": 1,
+     "substitutedOut": 0,
+     "penaltiesScored": 0,
+     "secondYellowCards": 0
+    },
+    {
+     "club": "Sharjah FC",
+     "type": "national cup",
      "goals": 0,
      "league": "UAE President's Cup",
      "season": "26/27",
@@ -542,16 +561,16 @@
    "perClub": [
     {
      "club": "Sharjah FC",
-     "goals": 0,
+     "goals": 1,
      "assists": 1,
      "ownGoals": 0,
      "redCards": 0,
-     "cleanSheets": 1,
-     "gamesPlayed": 5,
+     "cleanSheets": 2,
+     "gamesPlayed": 9,
      "yellowCards": 0,
-     "goalsConceded": 3,
-     "minutesPlayed": 227,
-     "substitutedIn": 2,
+     "goalsConceded": 6,
+     "minutesPlayed": 508,
+     "substitutedIn": 3,
      "substitutedOut": 3,
      "penaltiesScored": 0,
      "secondYellowCards": 0
@@ -639,5 +658,5 @@
    ]
   }
  ],
- "_coletado_em": "2026-12-24T06:31:14.480463+00:00"
+ "_coletado_em": "2026-12-31T08:01:18.811013+00:00"
 }
