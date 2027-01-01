@@ -1,0 +1,141 @@
+{
+ "data": [
+  {
+   "id": 1121597509,
+   "round": "Championship - 1",
+   "date": "2025-01-12T19:00:00.000Z",
+   "country": {
+    "code": "BR",
+    "name": "Brazil",
+    "logo": "https://highlightly.net/soccer/images/countries/BR.svg"
+   },
+   "state": {
+    "clock": 90,
+    "score": {
+     "current": "1 - 2",
+     "penalties": null
+    },
+    "description": "Finished"
+   },
+   "awayTeam": {
+    "id": 1878090,
+    "logo": "https://highlightly.net/soccer/images/teams/1878090.png",
+    "name": "Boavista"
+   },
+   "homeTeam": {
+    "id": 108861,
+    "logo": "https://highlightly.net/soccer/images/teams/108861.png",
+    "name": "Flamengo"
+   },
+   "league": {
+    "id": 531808,
+    "logo": "https://highlightly.net/soccer/images/leagues/531808.png",
+    "name": "Carioca - 1",
+    "season": 2025
+   }
+  },
+  {
+   "id": 974360042,
+   "round": "Championship - 9",
+   "date": "2024-02-21T00:30:00.000Z",
+   "country": {
+    "code": "BR",
+    "name": "Brazil",
+    "logo": "https://highlightly.net/soccer/images/countries/BR.svg"
+   },
+   "state": {
+    "clock": 90,
+    "score": {
+     "current": "4 - 0",
+     "penalties": null
+    },
+    "description": "Finished"
+   },
+   "awayTeam": {
+    "id": 1878090,
+    "logo": "https://highlightly.net/soccer/images/teams/1878090.png",
+    "name": "Boavista"
+   },
+   "homeTeam": {
+    "id": 108861,
+    "logo": "https://highlightly.net/soccer/images/teams/108861.png",
+    "name": "Flamengo"
+   },
+   "league": {
+    "id": 531808,
+    "logo": "https://highlightly.net/soccer/images/leagues/531808.png",
+    "name": "Carioca - 1",
+    "season": 2024
+   }
+  },
+  {
+   "id": 828583742,
+   "round": "Championship - 6",
+   "date": "2023-02-02T00:10:00.000Z",
+   "country": {
+    "code": "BR",
+    "name": "Brazil",
+    "logo": "https://highlightly.net/soccer/images/countries/BR.svg"
+   },
+   "state": {
+    "clock": 90,
+    "score": {
+     "current": "1 - 0",
+     "penalties": null
+    },
+    "description": "Finished"
+   },
+   "awayTeam": {
+    "id": 1878090,
+    "logo": "https://highlightly.net/soccer/images/teams/1878090.png",
+    "name": "Boavista"
+   },
+   "homeTeam": {
+    "id": 108861,
+    "logo": "https://highlightly.net/soccer/images/teams/108861.png",
+    "name": "Flamengo"
+   },
+   "league": {
+    "id": 531808,
+    "logo": "https://highlightly.net/soccer/images/leagues/531808.png",
+    "name": "Carioca - 1",
+    "season": 2023
+   }
+  },
+  {
+   "id": 693594718,
+   "round": "Championship - 3",
+   "date": "2022-02-02T21:00:00.000Z",
+   "country": {
+    "code": "BR",
+    "name": "Brazil",
+    "logo": "https://highlightly.net/soccer/images/countries/BR.svg"
+   },
+   "state": {
+    "clock": 90,
+    "score": {
+     "current": "3 - 0",
+     "penalties": null
+    },
+    "description": "Finished"
+   },
+   "awayTeam": {
+    "id": 1878090,
+    "logo": "https://highlightly.net/soccer/images/teams/1878090.png",
+    "name": "Boavista"
+   },
+   "homeTeam": {
+    "id": 108861,
+    "logo": "https://highlightly.net/soccer/images/teams/108861.png",
+    "name": "Flamengo"
+   },
+   "league": {
+    "id": 531808,
+    "logo": "https://highlightly.net/soccer/images/leagues/531808.png",
+    "name": "Carioca - 1",
+    "season": 2022
+   }
+  }
+ ],
+ "_coletado_em": "2027-01-01T03:00:46.967965+00:00"
+}

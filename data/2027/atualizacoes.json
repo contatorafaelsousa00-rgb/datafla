@@ -1,0 +1,14 @@
+[
+ {
+  "quando": "2027-01-01T03:01:01+00:00",
+  "origem": "disparo externo / manual",
+  "motivo": "não há lista de jogos salva (ou é de uma versão antiga)",
+  "novos": [],
+  "recoletados": [],
+  "encerrados": 0,
+  "pendentes": 0,
+  "requisicoes": 17,
+  "cota_restante": 83,
+  "erro": null
+ }
+]

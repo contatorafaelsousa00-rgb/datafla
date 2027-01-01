@@ -1,0 +1,175 @@
+{
+ "data": [
+  {
+   "id": 1362868774,
+   "round": "Quarter finals",
+   "date": "2026-08-12T17:45:00.000Z",
+   "country": {
+    "code": "BR",
+    "name": "Brazil",
+    "logo": "https://highlightly.net/soccer/images/countries/BR.svg"
+   },
+   "state": {
+    "clock": 90,
+    "score": {
+     "current": "1 - 1",
+     "penalties": null
+    },
+    "description": "Finished"
+   },
+   "awayTeam": {
+    "id": 6668369,
+    "logo": "https://highlightly.net/soccer/images/teams/6668369.png",
+    "name": "Portuguesa RJ"
+   },
+   "homeTeam": {
+    "id": 6621564,
+    "logo": "https://highlightly.net/soccer/images/teams/6621564.png",
+    "name": "Madureira EC"
+   },
+   "league": {
+    "id": 881569,
+    "logo": null,
+    "name": "Copa Rio",
+    "season": 2026
+   }
+  },
+  {
+   "id": 1370000154,
+   "round": "Quarter finals",
+   "date": "2026-08-05T22:20:00.000Z",
+   "country": {
+    "code": "BR",
+    "name": "Brazil",
+    "logo": "https://highlightly.net/soccer/images/countries/BR.svg"
+   },
+   "state": {
+    "clock": 90,
+    "score": {
+     "current": "0 - 1",
+     "penalties": null
+    },
+    "description": "Finished"
+   },
+   "awayTeam": {
+    "id": 6621564,
+    "logo": "https://highlightly.net/soccer/images/teams/6621564.png",
+    "name": "Madureira EC"
+   },
+   "homeTeam": {
+    "id": 6668369,
+    "logo": "https://highlightly.net/soccer/images/teams/6668369.png",
+    "name": "Portuguesa RJ"
+   },
+   "league": {
+    "id": 881569,
+    "logo": null,
+    "name": "Copa Rio",
+    "season": 2026
+   }
+  },
+  {
+   "id": 1352383603,
+   "round": "Round 2",
+   "date": "2026-07-23T00:00:00.000Z",
+   "country": {
+    "code": "BR",
+    "name": "Brazil",
+    "logo": "https://highlightly.net/soccer/images/countries/BR.svg"
+   },
+   "state": {
+    "clock": 90,
+    "score": {
+     "current": "1 - 0",
+     "penalties": null
+    },
+    "description": "Finished"
+   },
+   "awayTeam": {
+    "id": 1875537,
+    "logo": "https://highlightly.net/soccer/images/teams/1875537.png",
+    "name": "Americano Campos"
+   },
+   "homeTeam": {
+    "id": 6668369,
+    "logo": "https://highlightly.net/soccer/images/teams/6668369.png",
+    "name": "Portuguesa RJ"
+   },
+   "league": {
+    "id": 881569,
+    "logo": null,
+    "name": "Copa Rio",
+    "season": 2026
+   }
+  },
+  {
+   "id": 1352375944,
+   "round": "Round 2",
+   "date": "2026-07-15T17:45:00.000Z",
+   "country": {
+    "code": "BR",
+    "name": "Brazil",
+    "logo": "https://highlightly.net/soccer/images/countries/BR.svg"
+   },
+   "state": {
+    "clock": 90,
+    "score": {
+     "current": "1 - 1",
+     "penalties": null
+    },
+    "description": "Finished"
+   },
+   "awayTeam": {
+    "id": 6668369,
+    "logo": "https://highlightly.net/soccer/images/teams/6668369.png",
+    "name": "Portuguesa RJ"
+   },
+   "homeTeam": {
+    "id": 1875537,
+    "logo": "https://highlightly.net/soccer/images/teams/1875537.png",
+    "name": "Americano Campos"
+   },
+   "league": {
+    "id": 881569,
+    "logo": null,
+    "name": "Copa Rio",
+    "season": 2026
+   }
+  },
+  {
+   "id": 1302101417,
+   "round": "Round of 128",
+   "date": "2026-03-12T00:30:00.000Z",
+   "country": {
+    "code": "BR",
+    "name": "Brazil",
+    "logo": "https://highlightly.net/soccer/images/countries/BR.svg"
+   },
+   "state": {
+    "clock": 90,
+    "score": {
+     "current": "3 - 1",
+     "penalties": null
+    },
+    "description": "Finished"
+   },
+   "awayTeam": {
+    "id": 6668369,
+    "logo": "https://highlightly.net/soccer/images/teams/6668369.png",
+    "name": "Portuguesa RJ"
+   },
+   "homeTeam": {
+    "id": 127583,
+    "logo": "https://highlightly.net/soccer/images/teams/127583.png",
+    "name": "Paysandu SC"
+   },
+   "league": {
+    "id": 62907,
+    "logo": "https://highlightly.net/soccer/images/leagues/62907.png",
+    "name": "Copa do Brasil",
+    "season": 2026
+   }
+  }
+ ],
+ "_coletado_em": "2027-01-01T03:00:52.212968+00:00"
+}

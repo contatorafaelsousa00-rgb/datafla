@@ -1,0 +1,175 @@
+{
+ "data": [
+  {
+   "id": 1394051116,
+   "round": "Final",
+   "date": "2026-09-26T22:00:00.000Z",
+   "country": {
+    "code": "BR",
+    "name": "Brazil",
+    "logo": "https://highlightly.net/soccer/images/countries/BR.svg"
+   },
+   "state": {
+    "clock": 90,
+    "score": {
+     "current": "2 - 0",
+     "penalties": null
+    },
+    "description": "Finished"
+   },
+   "awayTeam": {
+    "id": 6623266,
+    "logo": "https://highlightly.net/soccer/images/teams/6623266.png",
+    "name": "Nova Iguaçu"
+   },
+   "homeTeam": {
+    "id": 1878090,
+    "logo": "https://highlightly.net/soccer/images/teams/1878090.png",
+    "name": "Boavista"
+   },
+   "league": {
+    "id": 881569,
+    "logo": null,
+    "name": "Copa Rio",
+    "season": 2026
+   }
+  },
+  {
+   "id": 1394050265,
+   "round": "Final",
+   "date": "2026-09-19T18:00:00.000Z",
+   "country": {
+    "code": "BR",
+    "name": "Brazil",
+    "logo": "https://highlightly.net/soccer/images/countries/BR.svg"
+   },
+   "state": {
+    "clock": 90,
+    "score": {
+     "current": "1 - 1",
+     "penalties": null
+    },
+    "description": "Finished"
+   },
+   "awayTeam": {
+    "id": 1878090,
+    "logo": "https://highlightly.net/soccer/images/teams/1878090.png",
+    "name": "Boavista"
+   },
+   "homeTeam": {
+    "id": 6623266,
+    "logo": "https://highlightly.net/soccer/images/teams/6623266.png",
+    "name": "Nova Iguaçu"
+   },
+   "league": {
+    "id": 881569,
+    "logo": null,
+    "name": "Copa Rio",
+    "season": 2026
+   }
+  },
+  {
+   "id": 1381581413,
+   "round": "Semi-finals",
+   "date": "2026-09-02T17:45:00.000Z",
+   "country": {
+    "code": "BR",
+    "name": "Brazil",
+    "logo": "https://highlightly.net/soccer/images/countries/BR.svg"
+   },
+   "state": {
+    "clock": 90,
+    "score": {
+     "current": "0 - 0",
+     "penalties": null
+    },
+    "description": "Finished"
+   },
+   "awayTeam": {
+    "id": 1878090,
+    "logo": "https://highlightly.net/soccer/images/teams/1878090.png",
+    "name": "Boavista"
+   },
+   "homeTeam": {
+    "id": 6621564,
+    "logo": "https://highlightly.net/soccer/images/teams/6621564.png",
+    "name": "Madureira EC"
+   },
+   "league": {
+    "id": 881569,
+    "logo": null,
+    "name": "Copa Rio",
+    "season": 2026
+   }
+  },
+  {
+   "id": 1381579711,
+   "round": "Semi-finals",
+   "date": "2026-08-26T19:00:00.000Z",
+   "country": {
+    "code": "BR",
+    "name": "Brazil",
+    "logo": "https://highlightly.net/soccer/images/countries/BR.svg"
+   },
+   "state": {
+    "clock": 90,
+    "score": {
+     "current": "2 - 0",
+     "penalties": null
+    },
+    "description": "Finished"
+   },
+   "awayTeam": {
+    "id": 6621564,
+    "logo": "https://highlightly.net/soccer/images/teams/6621564.png",
+    "name": "Madureira EC"
+   },
+   "homeTeam": {
+    "id": 1878090,
+    "logo": "https://highlightly.net/soccer/images/teams/1878090.png",
+    "name": "Boavista"
+   },
+   "league": {
+    "id": 881569,
+    "logo": null,
+    "name": "Copa Rio",
+    "season": 2026
+   }
+  },
+  {
+   "id": 1362867923,
+   "round": "Quarter finals",
+   "date": "2026-08-12T19:00:00.000Z",
+   "country": {
+    "code": "BR",
+    "name": "Brazil",
+    "logo": "https://highlightly.net/soccer/images/countries/BR.svg"
+   },
+   "state": {
+    "clock": 90,
+    "score": {
+     "current": "3 - 0",
+     "penalties": null
+    },
+    "description": "Finished"
+   },
+   "awayTeam": {
+    "id": 11914784,
+    "logo": null,
+    "name": "Maricá"
+   },
+   "homeTeam": {
+    "id": 1878090,
+    "logo": "https://highlightly.net/soccer/images/teams/1878090.png",
+    "name": "Boavista"
+   },
+   "league": {
+    "id": 881569,
+    "logo": null,
+    "name": "Copa Rio",
+    "season": 2026
+   }
+  }
+ ],
+ "_coletado_em": "2027-01-01T03:00:47.885035+00:00"
+}

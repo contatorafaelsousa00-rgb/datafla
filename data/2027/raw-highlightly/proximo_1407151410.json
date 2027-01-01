@@ -1,0 +1,76 @@
+{
+ "data": {
+  "venue": {
+   "city": null,
+   "name": null,
+   "country": null,
+   "capacity": null
+  },
+  "referee": {
+   "name": null,
+   "nationality": null
+  },
+  "forecast": {
+   "status": null,
+   "temperature": null
+  },
+  "events": [],
+  "predictions": null,
+  "statistics": [
+   {
+    "statistics": [],
+    "team": {
+     "id": 1875537,
+     "logo": "https://highlightly.net/soccer/images/teams/1875537.png",
+     "name": "Americano Campos"
+    }
+   },
+   {
+    "statistics": [],
+    "team": {
+     "id": 108861,
+     "logo": "https://highlightly.net/soccer/images/teams/108861.png",
+     "name": "Flamengo"
+    }
+   }
+  ],
+  "id": 1407151410,
+  "round": "Regular Season - 3",
+  "date": "2027-01-21T00:30:00.000Z",
+  "country": {
+   "code": "BR",
+   "name": "Brazil",
+   "logo": "https://highlightly.net/soccer/images/countries/BR.svg"
+  },
+  "state": {
+   "clock": null,
+   "score": {
+    "current": null,
+    "penalties": null
+   },
+   "description": "Not started"
+  },
+  "awayTeam": {
+   "id": 108861,
+   "logo": "https://highlightly.net/soccer/images/teams/108861.png",
+   "name": "Flamengo",
+   "topPlayers": [],
+   "shots": []
+  },
+  "homeTeam": {
+   "id": 1875537,
+   "logo": "https://highlightly.net/soccer/images/teams/1875537.png",
+   "name": "Americano Campos",
+   "topPlayers": [],
+   "shots": []
+  },
+  "league": {
+   "id": 531808,
+   "logo": "https://highlightly.net/soccer/images/leagues/531808.png",
+   "name": "Carioca - 1",
+   "season": 2027
+  },
+  "news": []
+ },
+ "_coletado_em": "2027-01-01T03:00:53.154630+00:00"
+}

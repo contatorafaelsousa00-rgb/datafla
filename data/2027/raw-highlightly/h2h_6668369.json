@@ -1,0 +1,175 @@
+{
+ "data": [
+  {
+   "id": 1277247111,
+   "round": "Regular Season - 5",
+   "date": "2026-01-11T21:00:00.000Z",
+   "country": {
+    "code": "BR",
+    "name": "Brazil",
+    "logo": "https://highlightly.net/soccer/images/countries/BR.svg"
+   },
+   "state": {
+    "clock": 90,
+    "score": {
+     "current": "1 - 1",
+     "penalties": null
+    },
+    "description": "Finished"
+   },
+   "awayTeam": {
+    "id": 6668369,
+    "logo": "https://highlightly.net/soccer/images/teams/6668369.png",
+    "name": "Portuguesa RJ"
+   },
+   "homeTeam": {
+    "id": 108861,
+    "logo": "https://highlightly.net/soccer/images/teams/108861.png",
+    "name": "Flamengo"
+   },
+   "league": {
+    "id": 531808,
+    "logo": "https://highlightly.net/soccer/images/leagues/531808.png",
+    "name": "Carioca - 1",
+    "season": 2026
+   }
+  },
+  {
+   "id": 1121636655,
+   "round": "Championship - 8",
+   "date": "2025-02-05T22:00:00.000Z",
+   "country": {
+    "code": "BR",
+    "name": "Brazil",
+    "logo": "https://highlightly.net/soccer/images/countries/BR.svg"
+   },
+   "state": {
+    "clock": 90,
+    "score": {
+     "current": "0 - 5",
+     "penalties": null
+    },
+    "description": "Finished"
+   },
+   "awayTeam": {
+    "id": 108861,
+    "logo": "https://highlightly.net/soccer/images/teams/108861.png",
+    "name": "Flamengo"
+   },
+   "homeTeam": {
+    "id": 6668369,
+    "logo": "https://highlightly.net/soccer/images/teams/6668369.png",
+    "name": "Portuguesa RJ"
+   },
+   "league": {
+    "id": 531808,
+    "logo": "https://highlightly.net/soccer/images/leagues/531808.png",
+    "name": "Carioca - 1",
+    "season": 2025
+   }
+  },
+  {
+   "id": 974335363,
+   "round": "Championship - 4",
+   "date": "2024-01-27T21:10:00.000Z",
+   "country": {
+    "code": "BR",
+    "name": "Brazil",
+    "logo": "https://highlightly.net/soccer/images/countries/BR.svg"
+   },
+   "state": {
+    "clock": 90,
+    "score": {
+     "current": "0 - 0",
+     "penalties": null
+    },
+    "description": "Finished"
+   },
+   "awayTeam": {
+    "id": 108861,
+    "logo": "https://highlightly.net/soccer/images/teams/108861.png",
+    "name": "Flamengo"
+   },
+   "homeTeam": {
+    "id": 6668369,
+    "logo": "https://highlightly.net/soccer/images/teams/6668369.png",
+    "name": "Portuguesa RJ"
+   },
+   "league": {
+    "id": 531808,
+    "logo": "https://highlightly.net/soccer/images/leagues/531808.png",
+    "name": "Carioca - 1",
+    "season": 2024
+   }
+  },
+  {
+   "id": 828558212,
+   "round": "Championship - 1",
+   "date": "2023-01-15T21:00:00.000Z",
+   "country": {
+    "code": "BR",
+    "name": "Brazil",
+    "logo": "https://highlightly.net/soccer/images/countries/BR.svg"
+   },
+   "state": {
+    "clock": 90,
+    "score": {
+     "current": "4 - 1",
+     "penalties": null
+    },
+    "description": "Finished"
+   },
+   "awayTeam": {
+    "id": 6668369,
+    "logo": "https://highlightly.net/soccer/images/teams/6668369.png",
+    "name": "Portuguesa RJ"
+   },
+   "homeTeam": {
+    "id": 108861,
+    "logo": "https://highlightly.net/soccer/images/teams/108861.png",
+    "name": "Flamengo"
+   },
+   "league": {
+    "id": 531808,
+    "logo": "https://highlightly.net/soccer/images/leagues/531808.png",
+    "name": "Carioca - 1",
+    "season": 2023
+   }
+  },
+  {
+   "id": 693584506,
+   "round": "Championship - 1",
+   "date": "2022-01-27T00:35:00.000Z",
+   "country": {
+    "code": "BR",
+    "name": "Brazil",
+    "logo": "https://highlightly.net/soccer/images/countries/BR.svg"
+   },
+   "state": {
+    "clock": 90,
+    "score": {
+     "current": "2 - 1",
+     "penalties": null
+    },
+    "description": "Finished"
+   },
+   "awayTeam": {
+    "id": 6668369,
+    "logo": "https://highlightly.net/soccer/images/teams/6668369.png",
+    "name": "Portuguesa RJ"
+   },
+   "homeTeam": {
+    "id": 108861,
+    "logo": "https://highlightly.net/soccer/images/teams/108861.png",
+    "name": "Flamengo"
+   },
+   "league": {
+    "id": 531808,
+    "logo": "https://highlightly.net/soccer/images/leagues/531808.png",
+    "name": "Carioca - 1",
+    "season": 2022
+   }
+  }
+ ],
+ "_coletado_em": "2027-01-01T03:00:50.076708+00:00"
+}
