@@ -1,0 +1,21 @@
+{
+ "data": {
+  "homeTeam": {
+   "formation": "Unknown",
+   "substitutes": [],
+   "initialLineup": [],
+   "id": 1878090,
+   "logo": "https://highlightly.net/soccer/images/teams/1878090.png",
+   "name": "Boavista"
+  },
+  "awayTeam": {
+   "formation": "Unknown",
+   "substitutes": [],
+   "initialLineup": [],
+   "id": 6623266,
+   "logo": "https://highlightly.net/soccer/images/teams/6623266.png",
+   "name": "Nova Iguaçu"
+  }
+ },
+ "_coletado_em": "2027-01-02T03:15:42.112760+00:00"
+}

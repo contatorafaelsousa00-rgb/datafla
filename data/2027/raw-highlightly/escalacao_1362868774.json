@@ -1,0 +1,21 @@
+{
+ "data": {
+  "homeTeam": {
+   "formation": "Unknown",
+   "substitutes": [],
+   "initialLineup": [],
+   "id": 6621564,
+   "logo": "https://highlightly.net/soccer/images/teams/6621564.png",
+   "name": "Madureira EC"
+  },
+  "awayTeam": {
+   "formation": "Unknown",
+   "substitutes": [],
+   "initialLineup": [],
+   "id": 6668369,
+   "logo": "https://highlightly.net/soccer/images/teams/6668369.png",
+   "name": "Portuguesa RJ"
+  }
+ },
+ "_coletado_em": "2027-01-02T03:15:45.713947+00:00"
+}
